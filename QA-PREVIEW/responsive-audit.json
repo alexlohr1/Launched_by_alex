@@ -1,0 +1,1014 @@
+{
+  "routes": [
+    {
+      "width": 390,
+      "path": "/",
+      "title": "Custom Web Design & Development | Launched by Alex",
+      "lang": "en",
+      "win": 390,
+      "scroll": 390,
+      "h1": 1,
+      "lab": 1,
+      "process": 0,
+      "team": 0,
+      "footerBg": {
+        "background": "rgb(13, 13, 16)",
+        "image": "none",
+        "border": "rgb(58, 43, 43) rgb(245, 243, 238) rgb(245, 243, 238)"
+      },
+      "labBg": {
+        "background": "rgba(0, 0, 0, 0)",
+        "image": "linear-gradient(135deg, rgba(32, 33, 39, 0.18), rgba(25, 25, 31, 0.12))",
+        "border": "rgb(40, 40, 46) rgb(245, 243, 238) rgb(245, 243, 238)"
+      },
+      "teamBg": null,
+      "processBg": null,
+      "homeBlockBg": {
+        "background": "rgba(38, 39, 45, 0.17)",
+        "image": "none",
+        "border": "rgb(245, 243, 238) rgb(245, 243, 238) rgb(40, 40, 46)"
+      },
+      "bodyBg": "linear-gradient(rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px)",
+      "contact": "/contact"
+    },
+    {
+      "width": 390,
+      "path": "/work",
+      "title": "Web Design Portfolio & Projects | Launched by Alex",
+      "lang": "en",
+      "win": 390,
+      "scroll": 390,
+      "h1": 1,
+      "lab": 0,
+      "process": 0,
+      "team": 0,
+      "footerBg": {
+        "background": "rgb(13, 13, 16)",
+        "image": "none",
+        "border": "rgb(58, 43, 43) rgb(245, 243, 238) rgb(245, 243, 238)"
+      },
+      "labBg": null,
+      "teamBg": null,
+      "processBg": null,
+      "homeBlockBg": null,
+      "bodyBg": "linear-gradient(rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px)",
+      "contact": "/contact"
+    },
+    {
+      "width": 390,
+      "path": "/services",
+      "title": "Web Design, Branding & Hosting Services | Launched by Alex",
+      "lang": "en",
+      "win": 390,
+      "scroll": 390,
+      "h1": 1,
+      "lab": 0,
+      "process": 0,
+      "team": 0,
+      "footerBg": {
+        "background": "rgb(13, 13, 16)",
+        "image": "none",
+        "border": "rgb(58, 43, 43) rgb(245, 243, 238) rgb(245, 243, 238)"
+      },
+      "labBg": null,
+      "teamBg": null,
+      "processBg": null,
+      "homeBlockBg": null,
+      "bodyBg": "linear-gradient(rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px)",
+      "contact": "/contact"
+    },
+    {
+      "width": 390,
+      "path": "/process",
+      "title": "Our Website Design & Launch Process | Launched by Alex",
+      "lang": "en",
+      "win": 390,
+      "scroll": 390,
+      "h1": 1,
+      "lab": 0,
+      "process": 6,
+      "team": 0,
+      "footerBg": {
+        "background": "rgb(13, 13, 16)",
+        "image": "none",
+        "border": "rgb(58, 43, 43) rgb(245, 243, 238) rgb(245, 243, 238)"
+      },
+      "labBg": null,
+      "teamBg": null,
+      "processBg": {
+        "background": "rgba(36, 37, 43, 0.46)",
+        "image": "none",
+        "border": "rgba(193, 188, 194, 0.13)"
+      },
+      "homeBlockBg": null,
+      "bodyBg": "linear-gradient(rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px)",
+      "contact": "/contact"
+    },
+    {
+      "width": 390,
+      "path": "/team",
+      "title": "Meet Our Creative Web Design Team | Launched by Alex",
+      "lang": "en",
+      "win": 390,
+      "scroll": 390,
+      "h1": 1,
+      "lab": 0,
+      "process": 0,
+      "team": 2,
+      "footerBg": {
+        "background": "rgb(13, 13, 16)",
+        "image": "none",
+        "border": "rgb(58, 43, 43) rgb(245, 243, 238) rgb(245, 243, 238)"
+      },
+      "labBg": null,
+      "teamBg": {
+        "background": "rgba(36, 37, 43, 0.46)",
+        "image": "none",
+        "border": "rgba(193, 188, 194, 0.13)"
+      },
+      "processBg": null,
+      "homeBlockBg": null,
+      "bodyBg": "linear-gradient(rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px)",
+      "contact": "/contact"
+    },
+    {
+      "width": 390,
+      "path": "/contact",
+      "title": "Start Your Website or Branding Project | Launched by Alex",
+      "lang": "en",
+      "win": 390,
+      "scroll": 390,
+      "h1": 1,
+      "lab": 0,
+      "process": 0,
+      "team": 0,
+      "footerBg": {
+        "background": "rgb(13, 13, 16)",
+        "image": "none",
+        "border": "rgb(58, 43, 43) rgb(245, 243, 238) rgb(245, 243, 238)"
+      },
+      "labBg": null,
+      "teamBg": null,
+      "processBg": null,
+      "homeBlockBg": null,
+      "bodyBg": "linear-gradient(rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px)",
+      "contact": "/contact"
+    },
+    {
+      "width": 390,
+      "path": "/es",
+      "title": "Dise\u00f1o y Desarrollo Web Personalizado | Launched by Alex",
+      "lang": "es",
+      "win": 390,
+      "scroll": 390,
+      "h1": 1,
+      "lab": 1,
+      "process": 0,
+      "team": 0,
+      "footerBg": {
+        "background": "rgb(13, 13, 16)",
+        "image": "none",
+        "border": "rgb(58, 43, 43) rgb(245, 243, 238) rgb(245, 243, 238)"
+      },
+      "labBg": {
+        "background": "rgba(0, 0, 0, 0)",
+        "image": "linear-gradient(135deg, rgba(32, 33, 39, 0.18), rgba(25, 25, 31, 0.12))",
+        "border": "rgb(40, 40, 46) rgb(245, 243, 238) rgb(245, 243, 238)"
+      },
+      "teamBg": null,
+      "processBg": null,
+      "homeBlockBg": {
+        "background": "rgba(38, 39, 45, 0.17)",
+        "image": "none",
+        "border": "rgb(245, 243, 238) rgb(245, 243, 238) rgb(40, 40, 46)"
+      },
+      "bodyBg": "linear-gradient(rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px)",
+      "contact": "/es/contact"
+    },
+    {
+      "width": 390,
+      "path": "/es/work",
+      "title": "Portafolio de Dise\u00f1o Web y Proyectos | Launched by Alex",
+      "lang": "es",
+      "win": 390,
+      "scroll": 390,
+      "h1": 1,
+      "lab": 0,
+      "process": 0,
+      "team": 0,
+      "footerBg": {
+        "background": "rgb(13, 13, 16)",
+        "image": "none",
+        "border": "rgb(58, 43, 43) rgb(245, 243, 238) rgb(245, 243, 238)"
+      },
+      "labBg": null,
+      "teamBg": null,
+      "processBg": null,
+      "homeBlockBg": null,
+      "bodyBg": "linear-gradient(rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px)",
+      "contact": "/es/contact"
+    },
+    {
+      "width": 390,
+      "path": "/es/services",
+      "title": "Dise\u00f1o Web, Branding y Hosting | Launched by Alex",
+      "lang": "es",
+      "win": 390,
+      "scroll": 390,
+      "h1": 1,
+      "lab": 0,
+      "process": 0,
+      "team": 0,
+      "footerBg": {
+        "background": "rgb(13, 13, 16)",
+        "image": "none",
+        "border": "rgb(58, 43, 43) rgb(245, 243, 238) rgb(245, 243, 238)"
+      },
+      "labBg": null,
+      "teamBg": null,
+      "processBg": null,
+      "homeBlockBg": null,
+      "bodyBg": "linear-gradient(rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px)",
+      "contact": "/es/contact"
+    },
+    {
+      "width": 390,
+      "path": "/es/process",
+      "title": "Nuestro Proceso de Dise\u00f1o y Lanzamiento Web | Launched by Alex",
+      "lang": "es",
+      "win": 390,
+      "scroll": 390,
+      "h1": 1,
+      "lab": 0,
+      "process": 6,
+      "team": 0,
+      "footerBg": {
+        "background": "rgb(13, 13, 16)",
+        "image": "none",
+        "border": "rgb(58, 43, 43) rgb(245, 243, 238) rgb(245, 243, 238)"
+      },
+      "labBg": null,
+      "teamBg": null,
+      "processBg": {
+        "background": "rgba(36, 37, 43, 0.46)",
+        "image": "none",
+        "border": "rgba(193, 188, 194, 0.13)"
+      },
+      "homeBlockBg": null,
+      "bodyBg": "linear-gradient(rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px)",
+      "contact": "/es/contact"
+    },
+    {
+      "width": 390,
+      "path": "/es/team",
+      "title": "Conoce a Nuestro Equipo Creativo | Launched by Alex",
+      "lang": "es",
+      "win": 390,
+      "scroll": 390,
+      "h1": 1,
+      "lab": 0,
+      "process": 0,
+      "team": 2,
+      "footerBg": {
+        "background": "rgb(13, 13, 16)",
+        "image": "none",
+        "border": "rgb(58, 43, 43) rgb(245, 243, 238) rgb(245, 243, 238)"
+      },
+      "labBg": null,
+      "teamBg": {
+        "background": "rgba(36, 37, 43, 0.46)",
+        "image": "none",
+        "border": "rgba(193, 188, 194, 0.13)"
+      },
+      "processBg": null,
+      "homeBlockBg": null,
+      "bodyBg": "linear-gradient(rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px)",
+      "contact": "/es/contact"
+    },
+    {
+      "width": 390,
+      "path": "/es/contact",
+      "title": "Inicia Tu Proyecto Web o de Marca | Launched by Alex",
+      "lang": "es",
+      "win": 390,
+      "scroll": 390,
+      "h1": 1,
+      "lab": 0,
+      "process": 0,
+      "team": 0,
+      "footerBg": {
+        "background": "rgb(13, 13, 16)",
+        "image": "none",
+        "border": "rgb(58, 43, 43) rgb(245, 243, 238) rgb(245, 243, 238)"
+      },
+      "labBg": null,
+      "teamBg": null,
+      "processBg": null,
+      "homeBlockBg": null,
+      "bodyBg": "linear-gradient(rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px)",
+      "contact": "/es/contact"
+    },
+    {
+      "width": 768,
+      "path": "/",
+      "title": "Custom Web Design & Development | Launched by Alex",
+      "lang": "en",
+      "win": 768,
+      "scroll": 768,
+      "h1": 1,
+      "lab": 1,
+      "process": 0,
+      "team": 0,
+      "footerBg": {
+        "background": "rgb(13, 13, 16)",
+        "image": "none",
+        "border": "rgb(58, 43, 43) rgb(245, 243, 238) rgb(245, 243, 238)"
+      },
+      "labBg": {
+        "background": "rgba(0, 0, 0, 0)",
+        "image": "linear-gradient(135deg, rgba(32, 33, 39, 0.18), rgba(25, 25, 31, 0.12))",
+        "border": "rgb(40, 40, 46) rgb(245, 243, 238) rgb(245, 243, 238)"
+      },
+      "teamBg": null,
+      "processBg": null,
+      "homeBlockBg": {
+        "background": "rgba(38, 39, 45, 0.17)",
+        "image": "none",
+        "border": "rgb(245, 243, 238) rgb(245, 243, 238) rgb(40, 40, 46)"
+      },
+      "bodyBg": "linear-gradient(rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px)",
+      "contact": "/contact"
+    },
+    {
+      "width": 768,
+      "path": "/work",
+      "title": "Web Design Portfolio & Projects | Launched by Alex",
+      "lang": "en",
+      "win": 768,
+      "scroll": 768,
+      "h1": 1,
+      "lab": 0,
+      "process": 0,
+      "team": 0,
+      "footerBg": {
+        "background": "rgb(13, 13, 16)",
+        "image": "none",
+        "border": "rgb(58, 43, 43) rgb(245, 243, 238) rgb(245, 243, 238)"
+      },
+      "labBg": null,
+      "teamBg": null,
+      "processBg": null,
+      "homeBlockBg": null,
+      "bodyBg": "linear-gradient(rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px)",
+      "contact": "/contact"
+    },
+    {
+      "width": 768,
+      "path": "/services",
+      "title": "Web Design, Branding & Hosting Services | Launched by Alex",
+      "lang": "en",
+      "win": 768,
+      "scroll": 768,
+      "h1": 1,
+      "lab": 0,
+      "process": 0,
+      "team": 0,
+      "footerBg": {
+        "background": "rgb(13, 13, 16)",
+        "image": "none",
+        "border": "rgb(58, 43, 43) rgb(245, 243, 238) rgb(245, 243, 238)"
+      },
+      "labBg": null,
+      "teamBg": null,
+      "processBg": null,
+      "homeBlockBg": null,
+      "bodyBg": "linear-gradient(rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px)",
+      "contact": "/contact"
+    },
+    {
+      "width": 768,
+      "path": "/process",
+      "title": "Our Website Design & Launch Process | Launched by Alex",
+      "lang": "en",
+      "win": 768,
+      "scroll": 768,
+      "h1": 1,
+      "lab": 0,
+      "process": 6,
+      "team": 0,
+      "footerBg": {
+        "background": "rgb(13, 13, 16)",
+        "image": "none",
+        "border": "rgb(58, 43, 43) rgb(245, 243, 238) rgb(245, 243, 238)"
+      },
+      "labBg": null,
+      "teamBg": null,
+      "processBg": {
+        "background": "rgba(36, 37, 43, 0.46)",
+        "image": "none",
+        "border": "rgba(193, 188, 194, 0.13)"
+      },
+      "homeBlockBg": null,
+      "bodyBg": "linear-gradient(rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px)",
+      "contact": "/contact"
+    },
+    {
+      "width": 768,
+      "path": "/team",
+      "title": "Meet Our Creative Web Design Team | Launched by Alex",
+      "lang": "en",
+      "win": 768,
+      "scroll": 768,
+      "h1": 1,
+      "lab": 0,
+      "process": 0,
+      "team": 2,
+      "footerBg": {
+        "background": "rgb(13, 13, 16)",
+        "image": "none",
+        "border": "rgb(58, 43, 43) rgb(245, 243, 238) rgb(245, 243, 238)"
+      },
+      "labBg": null,
+      "teamBg": {
+        "background": "rgba(36, 37, 43, 0.46)",
+        "image": "none",
+        "border": "rgba(193, 188, 194, 0.13)"
+      },
+      "processBg": null,
+      "homeBlockBg": null,
+      "bodyBg": "linear-gradient(rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px)",
+      "contact": "/contact"
+    },
+    {
+      "width": 768,
+      "path": "/contact",
+      "title": "Start Your Website or Branding Project | Launched by Alex",
+      "lang": "en",
+      "win": 768,
+      "scroll": 768,
+      "h1": 1,
+      "lab": 0,
+      "process": 0,
+      "team": 0,
+      "footerBg": {
+        "background": "rgb(13, 13, 16)",
+        "image": "none",
+        "border": "rgb(58, 43, 43) rgb(245, 243, 238) rgb(245, 243, 238)"
+      },
+      "labBg": null,
+      "teamBg": null,
+      "processBg": null,
+      "homeBlockBg": null,
+      "bodyBg": "linear-gradient(rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px)",
+      "contact": "/contact"
+    },
+    {
+      "width": 768,
+      "path": "/es",
+      "title": "Dise\u00f1o y Desarrollo Web Personalizado | Launched by Alex",
+      "lang": "es",
+      "win": 768,
+      "scroll": 768,
+      "h1": 1,
+      "lab": 1,
+      "process": 0,
+      "team": 0,
+      "footerBg": {
+        "background": "rgb(13, 13, 16)",
+        "image": "none",
+        "border": "rgb(58, 43, 43) rgb(245, 243, 238) rgb(245, 243, 238)"
+      },
+      "labBg": {
+        "background": "rgba(0, 0, 0, 0)",
+        "image": "linear-gradient(135deg, rgba(32, 33, 39, 0.18), rgba(25, 25, 31, 0.12))",
+        "border": "rgb(40, 40, 46) rgb(245, 243, 238) rgb(245, 243, 238)"
+      },
+      "teamBg": null,
+      "processBg": null,
+      "homeBlockBg": {
+        "background": "rgba(38, 39, 45, 0.17)",
+        "image": "none",
+        "border": "rgb(245, 243, 238) rgb(245, 243, 238) rgb(40, 40, 46)"
+      },
+      "bodyBg": "linear-gradient(rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px)",
+      "contact": "/es/contact"
+    },
+    {
+      "width": 768,
+      "path": "/es/work",
+      "title": "Portafolio de Dise\u00f1o Web y Proyectos | Launched by Alex",
+      "lang": "es",
+      "win": 768,
+      "scroll": 768,
+      "h1": 1,
+      "lab": 0,
+      "process": 0,
+      "team": 0,
+      "footerBg": {
+        "background": "rgb(13, 13, 16)",
+        "image": "none",
+        "border": "rgb(58, 43, 43) rgb(245, 243, 238) rgb(245, 243, 238)"
+      },
+      "labBg": null,
+      "teamBg": null,
+      "processBg": null,
+      "homeBlockBg": null,
+      "bodyBg": "linear-gradient(rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px)",
+      "contact": "/es/contact"
+    },
+    {
+      "width": 768,
+      "path": "/es/services",
+      "title": "Dise\u00f1o Web, Branding y Hosting | Launched by Alex",
+      "lang": "es",
+      "win": 768,
+      "scroll": 768,
+      "h1": 1,
+      "lab": 0,
+      "process": 0,
+      "team": 0,
+      "footerBg": {
+        "background": "rgb(13, 13, 16)",
+        "image": "none",
+        "border": "rgb(58, 43, 43) rgb(245, 243, 238) rgb(245, 243, 238)"
+      },
+      "labBg": null,
+      "teamBg": null,
+      "processBg": null,
+      "homeBlockBg": null,
+      "bodyBg": "linear-gradient(rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px)",
+      "contact": "/es/contact"
+    },
+    {
+      "width": 768,
+      "path": "/es/process",
+      "title": "Nuestro Proceso de Dise\u00f1o y Lanzamiento Web | Launched by Alex",
+      "lang": "es",
+      "win": 768,
+      "scroll": 768,
+      "h1": 1,
+      "lab": 0,
+      "process": 6,
+      "team": 0,
+      "footerBg": {
+        "background": "rgb(13, 13, 16)",
+        "image": "none",
+        "border": "rgb(58, 43, 43) rgb(245, 243, 238) rgb(245, 243, 238)"
+      },
+      "labBg": null,
+      "teamBg": null,
+      "processBg": {
+        "background": "rgba(36, 37, 43, 0.46)",
+        "image": "none",
+        "border": "rgba(193, 188, 194, 0.13)"
+      },
+      "homeBlockBg": null,
+      "bodyBg": "linear-gradient(rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px)",
+      "contact": "/es/contact"
+    },
+    {
+      "width": 768,
+      "path": "/es/team",
+      "title": "Conoce a Nuestro Equipo Creativo | Launched by Alex",
+      "lang": "es",
+      "win": 768,
+      "scroll": 768,
+      "h1": 1,
+      "lab": 0,
+      "process": 0,
+      "team": 2,
+      "footerBg": {
+        "background": "rgb(13, 13, 16)",
+        "image": "none",
+        "border": "rgb(58, 43, 43) rgb(245, 243, 238) rgb(245, 243, 238)"
+      },
+      "labBg": null,
+      "teamBg": {
+        "background": "rgba(36, 37, 43, 0.46)",
+        "image": "none",
+        "border": "rgba(193, 188, 194, 0.13)"
+      },
+      "processBg": null,
+      "homeBlockBg": null,
+      "bodyBg": "linear-gradient(rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px)",
+      "contact": "/es/contact"
+    },
+    {
+      "width": 768,
+      "path": "/es/contact",
+      "title": "Inicia Tu Proyecto Web o de Marca | Launched by Alex",
+      "lang": "es",
+      "win": 768,
+      "scroll": 768,
+      "h1": 1,
+      "lab": 0,
+      "process": 0,
+      "team": 0,
+      "footerBg": {
+        "background": "rgb(13, 13, 16)",
+        "image": "none",
+        "border": "rgb(58, 43, 43) rgb(245, 243, 238) rgb(245, 243, 238)"
+      },
+      "labBg": null,
+      "teamBg": null,
+      "processBg": null,
+      "homeBlockBg": null,
+      "bodyBg": "linear-gradient(rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px)",
+      "contact": "/es/contact"
+    },
+    {
+      "width": 1440,
+      "path": "/",
+      "title": "Custom Web Design & Development | Launched by Alex",
+      "lang": "en",
+      "win": 1440,
+      "scroll": 1440,
+      "h1": 1,
+      "lab": 1,
+      "process": 0,
+      "team": 0,
+      "footerBg": {
+        "background": "rgb(13, 13, 16)",
+        "image": "none",
+        "border": "rgb(58, 43, 43) rgb(245, 243, 238) rgb(245, 243, 238)"
+      },
+      "labBg": {
+        "background": "rgba(0, 0, 0, 0)",
+        "image": "linear-gradient(135deg, rgba(32, 33, 39, 0.18), rgba(25, 25, 31, 0.12))",
+        "border": "rgb(40, 40, 46) rgb(245, 243, 238) rgb(245, 243, 238)"
+      },
+      "teamBg": null,
+      "processBg": null,
+      "homeBlockBg": {
+        "background": "rgba(38, 39, 45, 0.17)",
+        "image": "none",
+        "border": "rgb(245, 243, 238) rgb(245, 243, 238) rgb(40, 40, 46)"
+      },
+      "bodyBg": "linear-gradient(rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px)",
+      "contact": "/contact"
+    },
+    {
+      "width": 1440,
+      "path": "/work",
+      "title": "Web Design Portfolio & Projects | Launched by Alex",
+      "lang": "en",
+      "win": 1440,
+      "scroll": 1440,
+      "h1": 1,
+      "lab": 0,
+      "process": 0,
+      "team": 0,
+      "footerBg": {
+        "background": "rgb(13, 13, 16)",
+        "image": "none",
+        "border": "rgb(58, 43, 43) rgb(245, 243, 238) rgb(245, 243, 238)"
+      },
+      "labBg": null,
+      "teamBg": null,
+      "processBg": null,
+      "homeBlockBg": null,
+      "bodyBg": "linear-gradient(rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px)",
+      "contact": "/contact"
+    },
+    {
+      "width": 1440,
+      "path": "/services",
+      "title": "Web Design, Branding & Hosting Services | Launched by Alex",
+      "lang": "en",
+      "win": 1440,
+      "scroll": 1440,
+      "h1": 1,
+      "lab": 0,
+      "process": 0,
+      "team": 0,
+      "footerBg": {
+        "background": "rgb(13, 13, 16)",
+        "image": "none",
+        "border": "rgb(58, 43, 43) rgb(245, 243, 238) rgb(245, 243, 238)"
+      },
+      "labBg": null,
+      "teamBg": null,
+      "processBg": null,
+      "homeBlockBg": null,
+      "bodyBg": "linear-gradient(rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px)",
+      "contact": "/contact"
+    },
+    {
+      "width": 1440,
+      "path": "/process",
+      "title": "Our Website Design & Launch Process | Launched by Alex",
+      "lang": "en",
+      "win": 1440,
+      "scroll": 1440,
+      "h1": 1,
+      "lab": 0,
+      "process": 6,
+      "team": 0,
+      "footerBg": {
+        "background": "rgb(13, 13, 16)",
+        "image": "none",
+        "border": "rgb(58, 43, 43) rgb(245, 243, 238) rgb(245, 243, 238)"
+      },
+      "labBg": null,
+      "teamBg": null,
+      "processBg": {
+        "background": "rgba(36, 37, 43, 0.46)",
+        "image": "none",
+        "border": "rgba(193, 188, 194, 0.13)"
+      },
+      "homeBlockBg": null,
+      "bodyBg": "linear-gradient(rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px)",
+      "contact": "/contact"
+    },
+    {
+      "width": 1440,
+      "path": "/team",
+      "title": "Meet Our Creative Web Design Team | Launched by Alex",
+      "lang": "en",
+      "win": 1440,
+      "scroll": 1440,
+      "h1": 1,
+      "lab": 0,
+      "process": 0,
+      "team": 2,
+      "footerBg": {
+        "background": "rgb(13, 13, 16)",
+        "image": "none",
+        "border": "rgb(58, 43, 43) rgb(245, 243, 238) rgb(245, 243, 238)"
+      },
+      "labBg": null,
+      "teamBg": {
+        "background": "rgba(36, 37, 43, 0.46)",
+        "image": "none",
+        "border": "rgba(193, 188, 194, 0.13)"
+      },
+      "processBg": null,
+      "homeBlockBg": null,
+      "bodyBg": "linear-gradient(rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px)",
+      "contact": "/contact"
+    },
+    {
+      "width": 1440,
+      "path": "/contact",
+      "title": "Start Your Website or Branding Project | Launched by Alex",
+      "lang": "en",
+      "win": 1440,
+      "scroll": 1440,
+      "h1": 1,
+      "lab": 0,
+      "process": 0,
+      "team": 0,
+      "footerBg": {
+        "background": "rgb(13, 13, 16)",
+        "image": "none",
+        "border": "rgb(58, 43, 43) rgb(245, 243, 238) rgb(245, 243, 238)"
+      },
+      "labBg": null,
+      "teamBg": null,
+      "processBg": null,
+      "homeBlockBg": null,
+      "bodyBg": "linear-gradient(rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px)",
+      "contact": "/contact"
+    },
+    {
+      "width": 1440,
+      "path": "/es",
+      "title": "Dise\u00f1o y Desarrollo Web Personalizado | Launched by Alex",
+      "lang": "es",
+      "win": 1440,
+      "scroll": 1440,
+      "h1": 1,
+      "lab": 1,
+      "process": 0,
+      "team": 0,
+      "footerBg": {
+        "background": "rgb(13, 13, 16)",
+        "image": "none",
+        "border": "rgb(58, 43, 43) rgb(245, 243, 238) rgb(245, 243, 238)"
+      },
+      "labBg": {
+        "background": "rgba(0, 0, 0, 0)",
+        "image": "linear-gradient(135deg, rgba(32, 33, 39, 0.18), rgba(25, 25, 31, 0.12))",
+        "border": "rgb(40, 40, 46) rgb(245, 243, 238) rgb(245, 243, 238)"
+      },
+      "teamBg": null,
+      "processBg": null,
+      "homeBlockBg": {
+        "background": "rgba(38, 39, 45, 0.17)",
+        "image": "none",
+        "border": "rgb(245, 243, 238) rgb(245, 243, 238) rgb(40, 40, 46)"
+      },
+      "bodyBg": "linear-gradient(rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px)",
+      "contact": "/es/contact"
+    },
+    {
+      "width": 1440,
+      "path": "/es/work",
+      "title": "Portafolio de Dise\u00f1o Web y Proyectos | Launched by Alex",
+      "lang": "es",
+      "win": 1440,
+      "scroll": 1440,
+      "h1": 1,
+      "lab": 0,
+      "process": 0,
+      "team": 0,
+      "footerBg": {
+        "background": "rgb(13, 13, 16)",
+        "image": "none",
+        "border": "rgb(58, 43, 43) rgb(245, 243, 238) rgb(245, 243, 238)"
+      },
+      "labBg": null,
+      "teamBg": null,
+      "processBg": null,
+      "homeBlockBg": null,
+      "bodyBg": "linear-gradient(rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px)",
+      "contact": "/es/contact"
+    },
+    {
+      "width": 1440,
+      "path": "/es/services",
+      "title": "Dise\u00f1o Web, Branding y Hosting | Launched by Alex",
+      "lang": "es",
+      "win": 1440,
+      "scroll": 1440,
+      "h1": 1,
+      "lab": 0,
+      "process": 0,
+      "team": 0,
+      "footerBg": {
+        "background": "rgb(13, 13, 16)",
+        "image": "none",
+        "border": "rgb(58, 43, 43) rgb(245, 243, 238) rgb(245, 243, 238)"
+      },
+      "labBg": null,
+      "teamBg": null,
+      "processBg": null,
+      "homeBlockBg": null,
+      "bodyBg": "linear-gradient(rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px)",
+      "contact": "/es/contact"
+    },
+    {
+      "width": 1440,
+      "path": "/es/process",
+      "title": "Nuestro Proceso de Dise\u00f1o y Lanzamiento Web | Launched by Alex",
+      "lang": "es",
+      "win": 1440,
+      "scroll": 1440,
+      "h1": 1,
+      "lab": 0,
+      "process": 6,
+      "team": 0,
+      "footerBg": {
+        "background": "rgb(13, 13, 16)",
+        "image": "none",
+        "border": "rgb(58, 43, 43) rgb(245, 243, 238) rgb(245, 243, 238)"
+      },
+      "labBg": null,
+      "teamBg": null,
+      "processBg": {
+        "background": "rgba(36, 37, 43, 0.46)",
+        "image": "none",
+        "border": "rgba(193, 188, 194, 0.13)"
+      },
+      "homeBlockBg": null,
+      "bodyBg": "linear-gradient(rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px)",
+      "contact": "/es/contact"
+    },
+    {
+      "width": 1440,
+      "path": "/es/team",
+      "title": "Conoce a Nuestro Equipo Creativo | Launched by Alex",
+      "lang": "es",
+      "win": 1440,
+      "scroll": 1440,
+      "h1": 1,
+      "lab": 0,
+      "process": 0,
+      "team": 2,
+      "footerBg": {
+        "background": "rgb(13, 13, 16)",
+        "image": "none",
+        "border": "rgb(58, 43, 43) rgb(245, 243, 238) rgb(245, 243, 238)"
+      },
+      "labBg": null,
+      "teamBg": {
+        "background": "rgba(36, 37, 43, 0.46)",
+        "image": "none",
+        "border": "rgba(193, 188, 194, 0.13)"
+      },
+      "processBg": null,
+      "homeBlockBg": null,
+      "bodyBg": "linear-gradient(rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px)",
+      "contact": "/es/contact"
+    },
+    {
+      "width": 1440,
+      "path": "/es/contact",
+      "title": "Inicia Tu Proyecto Web o de Marca | Launched by Alex",
+      "lang": "es",
+      "win": 1440,
+      "scroll": 1440,
+      "h1": 1,
+      "lab": 0,
+      "process": 0,
+      "team": 0,
+      "footerBg": {
+        "background": "rgb(13, 13, 16)",
+        "image": "none",
+        "border": "rgb(58, 43, 43) rgb(245, 243, 238) rgb(245, 243, 238)"
+      },
+      "labBg": null,
+      "teamBg": null,
+      "processBg": null,
+      "homeBlockBg": null,
+      "bodyBg": "linear-gradient(rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.086) 1px, rgba(0, 0, 0, 0) 1px)",
+      "contact": "/es/contact"
+    }
+  ],
+  "rocket": [
+    {
+      "tip": [
+        497.7746720148249,
+        335.83367490315044
+      ],
+      "tail": [
+        434.58612981796267,
+        334.63029007884757
+      ],
+      "center": [
+        466.5803283986524,
+        335.2395988506465
+      ],
+      "transform": "matrix(1, 0, 0, 1, -24, -37)",
+      "svgTransform": "matrix(0, 1, -1, 0, 0, 0)",
+      "alignment": 0.999
+    },
+    {
+      "tip": [
+        507.9669887195289,
+        339.31545642860374
+      ],
+      "tail": [
+        445.14524529464387,
+        332.4112147571444
+      ],
+      "center": [
+        476.95372297813,
+        335.9070333249719
+      ],
+      "transform": "matrix(1, 0, 0, 1, -24, -37)",
+      "svgTransform": "matrix(0, 1, -1, 0, 0, 0)",
+      "alignment": 0.999
+    },
+    {
+      "tip": [
+        517.8063136442752,
+        343.70488138817154
+      ],
+      "tail": [
+        455.8650025870677,
+        331.1544238461427
+      ],
+      "center": [
+        487.22769172995754,
+        337.50908589273956
+      ],
+      "transform": "matrix(1, 0, 0, 1, -24, -37)",
+      "svgTransform": "matrix(0, 1, -1, 0, 0, 0)",
+      "alignment": 0.999
+    },
+    {
+      "tip": [
+        527.2089385304016,
+        348.9651106323401
+      ],
+      "tail": [
+        466.65446111767596,
+        330.8710435032589
+      ],
+      "center": [
+        497.3149560101953,
+        340.03259648000886
+      ],
+      "transform": "matrix(1, 0, 0, 1, -24, -37)",
+      "svgTransform": "matrix(0, 1, -1, 0, 0, 0)",
+      "alignment": 0.999
+    },
+    {
+      "tip": [
+        536.0952742520202,
+        355.0510912306218
+      ],
+      "tail": [
+        477.42202285842035,
+        331.5630182806448
+      ],
+      "center": [
+        507.1299982475848,
+        343.45571344519016
+      ],
+      "transform": "matrix(1, 0, 0, 1, -24, -37)",
+      "svgTransform": "matrix(0, 1, -1, 0, 0, 0)"
+    }
+  ]
+}

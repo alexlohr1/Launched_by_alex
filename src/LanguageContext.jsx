@@ -1,4 +1,6 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect } from "react";
+import { useLocation, useNavigate } from "react-router";
+import { getLocalePath } from "./seoConfig";
 
 const LanguageContext = createContext();
 
@@ -16,7 +18,7 @@ const translations = {
 
     footer: {
       tagline: "DESIGN • DEVELOPMENT • BRANDING",
-      backTop: "BACK TO TOP ↑",
+      copyright: "All rights reserved.",
     },
 
     marquee:
@@ -81,7 +83,7 @@ const translations = {
           number: "01",
           title: "BUILT FOR YOU",
           description:
-            "Every project is shaped around your business' needs.",
+            "Every project is shaped around the needs of your business.",
         },
         {
           number: "02",
@@ -112,7 +114,7 @@ const translations = {
         "LAUNCHED by Alex is a digital studio focused on turning ideas into reality.",
 
       aboutText:
-        "From a your first logo to a complete digital presence, every project combines thoughtful design, technology, and strategy.",
+        "From your first logo to a complete digital presence, every project combines thoughtful design, technology, and strategy.",
 
       values: [
         ["01", "DESIGN", "Direct the idea."],
@@ -140,7 +142,7 @@ const translations = {
           name: "LAUNCHED BY ALEX",
           type: "WEB DESIGN / DEVELOPMENT / BRANDING",
           image: "/project-launched.jpg",
-          url: "http://launchedbyalex.com/",
+          url: "https://www.launchedbyalex.com/",
         },
         {
           number: "02",
@@ -430,7 +432,8 @@ const translations = {
         "Currently booking upcoming launches.",
 
       alert:
-        "Form received locally. We'll connect this to your business email before launch.",
+        "Thanks! We received your request and will be in touch soon.",
+      error: "We couldn't send your request. Please try again.",
     },
   },
 
@@ -447,7 +450,7 @@ const translations = {
 
     footer: {
       tagline: "DISEÑO • DESARROLLO • MARCA",
-      backTop: "VOLVER ARRIBA ↑",
+      copyright: "Todos los derechos reservados.",
     },
 
     marquee:
@@ -560,7 +563,7 @@ const translations = {
 
     work: {
       label: "PROYECTOS SELECCIONADOS",
-      title1: "HECHO PARA",
+      title1: "CREADOS PARA",
       title2: "DESTACAR.",
       description:
         "Sitios web, identidades y experiencias digitales creados con propósito.",
@@ -571,7 +574,7 @@ const translations = {
           name: "LAUNCHED BY ALEX",
           type: "DISEÑO WEB / DESARROLLO / MARCA",
           image: "/project-launched.jpg",
-          url: "http://launchedbyalex.com/",
+          url: "https://www.launchedbyalex.com/",
         },
         {
           number: "02",
@@ -621,7 +624,7 @@ const translations = {
           description:
             "Un sitio web completo y personalizado para negocios que necesitan una presencia digital limpia y profesional.",
           features: [
-            "Diseño UI/UX Personalizado",
+            "Diseño UX/UI personalizado",
             "Desarrollo Adaptable",
             "Landing Pages",
             "Sitios para Negocios",
@@ -641,7 +644,7 @@ const translations = {
             "Desarrollo Personalizado",
             "Elementos Interactivos",
             "Animaciones Avanzadas",
-            "Integraciones con Terceros",
+            "Integraciones con servicios externos",
             "Fundamentos de SEO",
           ],
         },
@@ -717,7 +720,7 @@ const translations = {
           features: [
             "Todo en Launch+",
             "Hasta 2 Horas de Actualizaciones al Mes",
-            "Revisión Mensual de Analíticas",
+            "Revisión mensual de analítica web",
             "Soporte Prioritario",
             "Programación Prioritaria",
           ],
@@ -741,7 +744,7 @@ const translations = {
         [
           "01",
           "DESCUBRIR",
-          "Conocemos tu negocio, objetivos, audiencia, competencia y cómo debería verse el éxito.",
+          "Conocemos tu negocio, tus objetivos, tu público, la competencia y cómo medir el éxito del proyecto.",
         ],
         [
           "02",
@@ -751,7 +754,7 @@ const translations = {
         [
           "03",
           "DISEÑO",
-          "La idea comienza a tomar forma mediante diseños, tipografía, color, imágenes e interacción.",
+          "La idea comienza a tomar forma a través de composiciones, tipografía, color, imágenes e interacciones.",
         ],
         [
           "04",
@@ -761,12 +764,12 @@ const translations = {
         [
           "05",
           "PRUEBAS",
-          "Probamos pantallas, interacciones, rendimiento, adaptabilidad y la experiencia final del usuario.",
+          "Probamos el sitio en distintas pantallas, revisamos las interacciones, el rendimiento y la experiencia de usuario.",
         ],
         [
           "06",
           "LANZAMIENTO",
-          "Las revisiones finales están completas. La cuenta regresiva termina y tu nueva presencia digital está lista para lanzarse.",
+          "Con las últimas revisiones completas, termina la cuenta regresiva. Tu nueva presencia digital está lista para despegar.",
         ],
       ],
 
@@ -860,35 +863,24 @@ const translations = {
         "Actualmente reservando próximos lanzamientos.",
 
       alert:
-        "Formulario recibido localmente. Lo conectaremos a tu correo comercial antes del lanzamiento.",
+        "¡Gracias! Hemos recibido tu solicitud y pronto nos pondremos en contacto contigo.",
+      error: "No se pudo enviar el formulario. Por favor, inténtalo de nuevo.",
     },
   },
 };
 
 export function LanguageProvider({ children }) {
-  const [language, setLanguage] = useState(() => {
-    return localStorage.getItem("launched-language") || "en";
-  });
-
-  useEffect(() => {
-    localStorage.setItem(
-      "launched-language",
-      language
-    );
-
-    document.documentElement.lang = language;
-  }, [language]);
-
-  const t = translations[language];
-
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const language = pathname === "/es" || pathname.startsWith("/es/") ? "es" : "en";
+  const setLanguage = (nextLanguage) => {
+    if (nextLanguage !== "en" && nextLanguage !== "es") return;
+    const basePath = language === "es" ? pathname.slice(3) || "/" : pathname;
+    navigate(getLocalePath(basePath, nextLanguage));
+  };
+  useEffect(() => { document.documentElement.lang = language; }, [language]);
   return (
-    <LanguageContext.Provider
-      value={{
-        language,
-        setLanguage,
-        t,
-      }}
-    >
+    <LanguageContext.Provider value={{ language, setLanguage, t: translations[language] }}>
       {children}
     </LanguageContext.Provider>
   );

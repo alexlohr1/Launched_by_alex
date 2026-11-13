@@ -1,9 +1,11 @@
-import { Link } from "react-router";
+import { LocalizedLink as Link } from "../components/LocalizedLink";
 
 import Reveal from "../components/Reveal";
 import Marquee from "../components/Marquee";
 import { useLanguage } from "../LanguageContext";
 import SEO from "../components/SEO";
+import WebsiteBuildShowcase from "../components/WebsiteBuildShowcase";
+import InteractiveServiceDemo from "../components/InteractiveServiceDemo";
 
 function Home() {
   const { t } = useLanguage();
@@ -11,11 +13,7 @@ function Home() {
 
   return (
     <main>
-      <SEO
-        title="Launched by Alex | Web Design & Development"
-        description="Launched by Alex creates custom websites, brands, and digital experiences designed to turn ambitious ideas into reality."
-        path="/"
-      />
+      <SEO path="/" />
       <section className="hero">
         <div className="hero-grid" />
         <div className="hero-glow" />
@@ -207,6 +205,10 @@ function Home() {
           </Link>
         </Reveal>
       </section>
+
+      <WebsiteBuildShowcase />
+
+      <InteractiveServiceDemo />
 
       <section className="content-section why-section">
         <div className="why-feature-row">

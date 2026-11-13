@@ -1,0 +1,12 @@
+# Netlify / Cloudflare Pages-style clean URL rewrites.
+/work /work.html 200
+/services /services.html 200
+/process /process.html 200
+/team /team.html 200
+/contact /contact.html 200
+/es /es.html 200
+/es/work /es/work.html 200
+/es/services /es/services.html 200
+/es/process /es/process.html 200
+/es/team /es/team.html 200
+/es/contact /es/contact.html 200

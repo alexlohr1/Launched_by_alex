@@ -1,20 +1,16 @@
 import OrbitArtwork from "../components/OrbitArtwork";
-import { Link } from "react-router";
+import { LocalizedLink as Link } from "../components/LocalizedLink";
 import Reveal from "../components/Reveal";
 import { useLanguage } from "../LanguageContext";
 import SEO from "../components/SEO";
 
 function About() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const about = t.about;
 
   return (
     <main>
-      <SEO
-        title="About Launched by Alex | Web Design Studio"
-        description="Meet the team behind Launched by Alex and learn how we combine design, development, branding, and strategy to bring ideas to life."
-        path="/team"
-      />
+      <SEO path="/team" />
       <section className="page-hero page-hero--illustrated">
         <p className="section-label">
           {about.label}
@@ -38,7 +34,7 @@ function About() {
         <div className="team-members-grid">
           <Reveal className="team-member-card">
             <div className="team-member-image">
-              <img src="/Alex.jpg" alt="Alex" className="team-member-photo" />
+              <img src="/Alex.jpg" alt="Alex" loading="lazy" decoding="async" className="team-member-photo" />
               <div className="member-number">01</div>
             </div>
             <div className="team-member-info">
@@ -46,17 +42,17 @@ function About() {
               <h3>ALEX</h3>
               <p className="member-description">{about.alexText1}</p>
               <div className="team-skills">
-                <span>WEB DESIGN</span>
-                <span>DEVELOPMENT</span>
+                <span>{language === "es" ? "DISEÑO WEB" : "WEB DESIGN"}</span>
+                <span>{language === "es" ? "DESARROLLO" : "DEVELOPMENT"}</span>
                 <span>BRANDING</span>
-                <span>CREATIVE</span>
+                <span>{language === "es" ? "CREATIVIDAD" : "CREATIVE"}</span>
               </div>
             </div>
           </Reveal>
 
           <Reveal className="team-member-card">
             <div className="team-member-image">
-              <img src="/Jenny.jpg" alt="Jenny" className="team-member-photo" />
+              <img src="/Jenny.jpg" alt="Jenny" loading="lazy" decoding="async" className="team-member-photo" />
               <div className="member-number">02</div>
             </div>
             <div className="team-member-info">
@@ -64,9 +60,9 @@ function About() {
               <h3>JENNY</h3>
               <p className="member-description">{about.jenny}</p>
               <div className="team-skills">
-                <span>SALES</span>
-                <span>CLIENT RELATIONS</span>
-                <span>SUPPORT</span>
+                <span>{language === "es" ? "VENTAS" : "SALES"}</span>
+                <span>{language === "es" ? "ATENCIÓN AL CLIENTE" : "CLIENT RELATIONS"}</span>
+                <span>{language === "es" ? "SOPORTE" : "SUPPORT"}</span>
               </div>
             </div>
           </Reveal>

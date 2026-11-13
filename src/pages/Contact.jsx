@@ -4,7 +4,7 @@ import { useLanguage } from "../LanguageContext";
 import SEO from "../components/SEO";
 
 function Contact() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const contact = t.contact;
 
     const handleSubmit = async (event) => {
@@ -29,24 +29,16 @@ function Contact() {
           alert(contact.alert);
           form.reset();
         } else {
-          alert(
-            "Something went wrong. Please try again."
-          );
+          alert(contact.error);
         }
       } catch (error) {
-        alert(
-          "Something went wrong. Please try again."
-        );
+        alert(contact.error);
       }
     };
 
   return (
     <main>
-      <SEO
-        title="Start a Web Design Project | Launched by Alex"
-        description="Have a website, branding, or digital project in mind? Contact Launched by Alex to discuss your project and start building."
-        path="/contact"
-      />
+      <SEO path="/contact" />
       <section className="page-hero page-hero--illustrated contact-page-hero">
         <p className="section-label">
           {contact.label}
@@ -198,7 +190,7 @@ function Contact() {
             <div className="contact-brand">
               <img
                 src="/Logo_Full_Text.png"
-                alt="Launched by Alex — Modern Websites. Real Results."
+                alt={language === "es" ? "Launched by Alex — Sitios web modernos. Resultados reales." : "Launched by Alex — Modern Websites. Real Results."}
               />
             </div>
 

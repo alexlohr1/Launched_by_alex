@@ -1,13 +1,12 @@
 import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router";
-
 import App from "./App.jsx";
 import { LanguageProvider } from "./LanguageContext.jsx";
-
 import "./index.css";
 
-createRoot(document.getElementById("root")).render(
+const root = document.getElementById("root");
+const app = (
   <StrictMode>
     <BrowserRouter>
       <LanguageProvider>
@@ -16,3 +15,7 @@ createRoot(document.getElementById("root")).render(
     </BrowserRouter>
   </StrictMode>
 );
+
+// Hydrate the static, fully indexable page instead of erasing it on load.
+if (root.hasChildNodes()) hydrateRoot(root, app);
+else createRoot(root).render(app);

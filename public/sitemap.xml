@@ -1,26 +1,75 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<?xml version='1.0' encoding='utf-8'?>
+<urlset xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.launchedbyalex.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.launchedbyalex.com/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.launchedbyalex.com/es" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.launchedbyalex.com/" />
   </url>
-
+  <url>
+    <loc>https://www.launchedbyalex.com/es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.launchedbyalex.com/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.launchedbyalex.com/es" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.launchedbyalex.com/" />
+  </url>
   <url>
     <loc>https://www.launchedbyalex.com/work</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.launchedbyalex.com/work" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.launchedbyalex.com/es/work" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.launchedbyalex.com/work" />
   </url>
-
+  <url>
+    <loc>https://www.launchedbyalex.com/es/work</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.launchedbyalex.com/work" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.launchedbyalex.com/es/work" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.launchedbyalex.com/work" />
+  </url>
   <url>
     <loc>https://www.launchedbyalex.com/services</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.launchedbyalex.com/services" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.launchedbyalex.com/es/services" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.launchedbyalex.com/services" />
   </url>
-
+  <url>
+    <loc>https://www.launchedbyalex.com/es/services</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.launchedbyalex.com/services" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.launchedbyalex.com/es/services" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.launchedbyalex.com/services" />
+  </url>
   <url>
     <loc>https://www.launchedbyalex.com/process</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.launchedbyalex.com/process" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.launchedbyalex.com/es/process" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.launchedbyalex.com/process" />
   </url>
-
+  <url>
+    <loc>https://www.launchedbyalex.com/es/process</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.launchedbyalex.com/process" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.launchedbyalex.com/es/process" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.launchedbyalex.com/process" />
+  </url>
   <url>
     <loc>https://www.launchedbyalex.com/team</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.launchedbyalex.com/team" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.launchedbyalex.com/es/team" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.launchedbyalex.com/team" />
   </url>
-
+  <url>
+    <loc>https://www.launchedbyalex.com/es/team</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.launchedbyalex.com/team" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.launchedbyalex.com/es/team" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.launchedbyalex.com/team" />
+  </url>
   <url>
     <loc>https://www.launchedbyalex.com/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.launchedbyalex.com/contact" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.launchedbyalex.com/es/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.launchedbyalex.com/contact" />
+  </url>
+  <url>
+    <loc>https://www.launchedbyalex.com/es/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.launchedbyalex.com/contact" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.launchedbyalex.com/es/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.launchedbyalex.com/contact" />
   </url>
 </urlset>

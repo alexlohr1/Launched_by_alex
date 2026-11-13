@@ -1,0 +1,134 @@
+[
+  {
+    "route": "/",
+    "missingImages": [],
+    "missingHref": 0,
+    "blankExternal": 0,
+    "footerOpaque": "rgb(13, 13, 16)",
+    "heading": "YOUR IDEA.\nLAUNCHED.",
+    "invalidAnchors": 0,
+    "lab": true,
+    "title": "Custom Web Design & Development | Launched by Alex"
+  },
+  {
+    "route": "/es",
+    "missingImages": [],
+    "missingHref": 0,
+    "blankExternal": 0,
+    "footerOpaque": "rgb(13, 13, 16)",
+    "heading": "TU IDEA.\nLANZADA.",
+    "invalidAnchors": 0,
+    "lab": true,
+    "title": "Dise\u00f1o y Desarrollo Web Personalizado | Launched by Alex"
+  },
+  {
+    "route": "/work",
+    "missingImages": [],
+    "missingHref": 0,
+    "blankExternal": 0,
+    "footerOpaque": "rgb(13, 13, 16)",
+    "heading": "MADE TO\nSTAND OUT.",
+    "invalidAnchors": 0,
+    "lab": false,
+    "title": "Web Design Portfolio & Projects | Launched by Alex"
+  },
+  {
+    "route": "/es/work",
+    "missingImages": [],
+    "missingHref": 0,
+    "blankExternal": 0,
+    "footerOpaque": "rgb(13, 13, 16)",
+    "heading": "CREADOS PARA\nDESTACAR.",
+    "invalidAnchors": 0,
+    "lab": false,
+    "title": "Portafolio de Dise\u00f1o Web y Proyectos | Launched by Alex"
+  },
+  {
+    "route": "/services",
+    "missingImages": [],
+    "missingHref": 0,
+    "blankExternal": 0,
+    "footerOpaque": "rgb(13, 13, 16)",
+    "heading": "FROM IDEA\nTO LAUNCH.",
+    "invalidAnchors": 0,
+    "lab": false,
+    "title": "Web Design, Branding & Hosting Services | Launched by Alex"
+  },
+  {
+    "route": "/es/services",
+    "missingImages": [],
+    "missingHref": 0,
+    "blankExternal": 0,
+    "footerOpaque": "rgb(13, 13, 16)",
+    "heading": "DE LA IDEA\nAL LANZAMIENTO.",
+    "invalidAnchors": 0,
+    "lab": false,
+    "title": "Dise\u00f1o Web, Branding y Hosting | Launched by Alex"
+  },
+  {
+    "route": "/process",
+    "missingImages": [],
+    "missingHref": 0,
+    "blankExternal": 0,
+    "footerOpaque": "rgb(13, 13, 16)",
+    "heading": "FROM ZERO\nTO LAUNCH.",
+    "invalidAnchors": 0,
+    "lab": false,
+    "title": "Our Website Design & Launch Process | Launched by Alex"
+  },
+  {
+    "route": "/es/process",
+    "missingImages": [],
+    "missingHref": 0,
+    "blankExternal": 0,
+    "footerOpaque": "rgb(13, 13, 16)",
+    "heading": "DESDE CERO\nAL LANZAMIENTO.",
+    "invalidAnchors": 0,
+    "lab": false,
+    "title": "Nuestro Proceso de Dise\u00f1o y Lanzamiento Web | Launched by Alex"
+  },
+  {
+    "route": "/team",
+    "missingImages": [],
+    "missingHref": 0,
+    "blankExternal": 0,
+    "footerOpaque": "rgb(13, 13, 16)",
+    "heading": "BEHIND THE\nLAUNCH.",
+    "invalidAnchors": 0,
+    "lab": false,
+    "title": "Meet Our Creative Web Design Team | Launched by Alex"
+  },
+  {
+    "route": "/es/team",
+    "missingImages": [],
+    "missingHref": 0,
+    "blankExternal": 0,
+    "footerOpaque": "rgb(13, 13, 16)",
+    "heading": "DETR\u00c1S DEL\nLANZAMIENTO.",
+    "invalidAnchors": 0,
+    "lab": false,
+    "title": "Conoce a Nuestro Equipo Creativo | Launched by Alex"
+  },
+  {
+    "route": "/contact",
+    "missingImages": [],
+    "missingHref": 0,
+    "blankExternal": 0,
+    "footerOpaque": "rgb(13, 13, 16)",
+    "heading": "LET'S BUILD\nSOMETHING.",
+    "invalidAnchors": 0,
+    "lab": false,
+    "title": "Start Your Website or Branding Project | Launched by Alex"
+  },
+  {
+    "route": "/es/contact",
+    "missingImages": [],
+    "missingHref": 0,
+    "blankExternal": 0,
+    "footerOpaque": "rgb(13, 13, 16)",
+    "heading": "VAMOS A CREAR\nALGO.",
+    "invalidAnchors": 0,
+    "lab": false,
+    "title": "Inicia Tu Proyecto Web o de Marca | Launched by Alex"
+  }
+]

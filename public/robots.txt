@@ -1,3 +1,5 @@
+# All public English and Spanish pages are available to search engines.
+# Keep CSS and JavaScript crawlable so Google can render the site.
 User-agent: *
 Allow: /
 

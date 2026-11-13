@@ -1,0 +1,86 @@
+[
+  {
+    "lang": "en",
+    "width": 390,
+    "home-inset-px": 20.0,
+    "about-inset-px": 20.0,
+    "card-colors": [
+      "rgba(39, 41, 47, 0.16)",
+      "rgba(43, 45, 51, 0.2)",
+      "rgba(39, 41, 47, 0.16)",
+      "rgba(43, 45, 51, 0.2)"
+    ],
+    "horizontal-overflow": false,
+    "desktop-by-default": true
+  },
+  {
+    "lang": "es",
+    "width": 390,
+    "home-inset-px": 20.0,
+    "about-inset-px": 20.0,
+    "card-colors": [
+      "rgba(39, 41, 47, 0.16)",
+      "rgba(43, 45, 51, 0.2)",
+      "rgba(39, 41, 47, 0.16)",
+      "rgba(43, 45, 51, 0.2)"
+    ],
+    "horizontal-overflow": false,
+    "desktop-by-default": true
+  },
+  {
+    "lang": "en",
+    "width": 768,
+    "home-inset-px": 20.0,
+    "about-inset-px": 20.0,
+    "card-colors": [
+      "rgba(39, 41, 47, 0.16)",
+      "rgba(43, 45, 51, 0.2)",
+      "rgba(39, 41, 47, 0.16)",
+      "rgba(43, 45, 51, 0.2)"
+    ],
+    "horizontal-overflow": false,
+    "desktop-by-default": true
+  },
+  {
+    "lang": "es",
+    "width": 768,
+    "home-inset-px": 20.0,
+    "about-inset-px": 20.0,
+    "card-colors": [
+      "rgba(39, 41, 47, 0.16)",
+      "rgba(43, 45, 51, 0.2)",
+      "rgba(39, 41, 47, 0.16)",
+      "rgba(43, 45, 51, 0.2)"
+    ],
+    "horizontal-overflow": false,
+    "desktop-by-default": true
+  },
+  {
+    "lang": "en",
+    "width": 1440,
+    "home-inset-px": 30.0,
+    "about-inset-px": 30.0,
+    "card-colors": [
+      "rgba(39, 41, 47, 0.16)",
+      "rgba(43, 45, 51, 0.2)",
+      "rgba(39, 41, 47, 0.16)",
+      "rgba(43, 45, 51, 0.2)"
+    ],
+    "horizontal-overflow": false,
+    "desktop-by-default": true
+  },
+  {
+    "lang": "es",
+    "width": 1440,
+    "home-inset-px": 30.0,
+    "about-inset-px": 30.0,
+    "card-colors": [
+      "rgba(39, 41, 47, 0.16)",
+      "rgba(43, 45, 51, 0.2)",
+      "rgba(39, 41, 47, 0.16)",
+      "rgba(43, 45, 51, 0.2)"
+    ],
+    "horizontal-overflow": false,
+    "desktop-by-default": true
+  }
+]

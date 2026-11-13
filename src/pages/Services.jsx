@@ -1,5 +1,5 @@
 import OrbitArtwork from "../components/OrbitArtwork";
-import { Link } from "react-router";
+import { LocalizedLink as Link } from "../components/LocalizedLink";
 import Reveal from "../components/Reveal";
 import { useLanguage } from "../LanguageContext";
 import SEO from "../components/SEO";
@@ -10,11 +10,7 @@ function Services() {
 
   return (
     <main>
-      <SEO
-        title="Web Design Services | Launched by Alex"
-        description="Custom web design, development, branding, creative services, hosting, and ongoing website support from Launched by Alex."
-        path="/services"
-      />
+      <SEO path="/services" />
       <section className="page-hero page-hero--illustrated">
         <p className="section-label">
           {page.label}

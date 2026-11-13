@@ -1,20 +1,16 @@
 import OrbitArtwork from "../components/OrbitArtwork";
-import { Link } from "react-router";
+import { LocalizedLink as Link } from "../components/LocalizedLink";
 import Reveal from "../components/Reveal";
 import { useLanguage } from "../LanguageContext";
 import SEO from "../components/SEO";
 
 function Work() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const work = t.work;
 
   return (
     <main>
-      <SEO
-        title="Web Design Portfolio | Launched by Alex"
-        description="Explore websites, brands, and digital experiences designed and developed by Launched by Alex."
-        path="/work"
-      />
+      <SEO path="/work" />
       <section className="page-hero page-hero--illustrated">
         <p className="section-label">
           {work.label}
@@ -46,13 +42,15 @@ function Work() {
                 href={project.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`Visit ${project.name}`}
+                aria-label={`${language === "es" ? "Visitar" : "Visit"} ${project.name}`}
               >
                 <div className="portfolio-image">
 
                   <img
                     src={project.image}
-                    alt=""
+                    alt={`${project.name} — ${project.type}`}
+                    loading="lazy"
+                    decoding="async"
                     className="portfolio-background"
                   />
 

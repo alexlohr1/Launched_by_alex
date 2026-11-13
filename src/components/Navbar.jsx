@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, NavLink } from "react-router";
+import { LocalizedLink as Link, LocalizedNavLink as NavLink } from "./LocalizedLink";
 import { useLanguage } from "../LanguageContext";
 
 function Navbar() {
@@ -37,7 +37,7 @@ function Navbar() {
         to="/"
         className="nav-logo"
         onClick={closeMenu}
-        aria-label="Launched by Alex - Home"
+        aria-label={language === "es" ? "Launched by Alex — Inicio" : "Launched by Alex — Home"}
       >
         <span className="nav-logo-frame">
           <img
@@ -52,7 +52,7 @@ function Navbar() {
         type="button"
         className={`menu-button ${open ? "active" : ""}`}
         onClick={() => setOpen(!open)}
-        aria-label="Toggle navigation"
+        aria-label={open ? (language === "es" ? "Cerrar menú" : "Close menu") : (language === "es" ? "Abrir menú" : "Open menu")}
         aria-expanded={open}
       >
         <span />
@@ -105,7 +105,9 @@ function Navbar() {
             className={`language ${
               language === "en" ? "active" : ""
             }`}
-            onClick={() => setLanguage("en")}
+            onClick={() => { setLanguage("en"); closeMenu(); }}
+            aria-label="Switch site to English"
+            aria-current={language === "en" ? "true" : undefined}
           >
             EN
           </button>
@@ -117,7 +119,9 @@ function Navbar() {
             className={`language ${
               language === "es" ? "active" : ""
             }`}
-            onClick={() => setLanguage("es")}
+            onClick={() => { setLanguage("es"); closeMenu(); }}
+            aria-label="Cambiar sitio a español"
+            aria-current={language === "es" ? "true" : undefined}
           >
             ES
           </button>
