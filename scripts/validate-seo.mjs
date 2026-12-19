@@ -1,8 +1,13 @@
 /** Validate production output after npm run build. */
 import fs from "node:fs";
 import path from "node:path";
+import { services, priceLabel } from "../src/serviceCatalog.js";
 import { PAGE_PATHS, getLocalePath, getSeoData } from "../src/seoConfig.js";
 
+const feed = JSON.parse(fs.readFileSync("dist/pricing.json", "utf8"));
+if (feed.currency !== "USD" || Object.keys(feed.offers).length !== services.length) {
+  throw new Error("Missing or duplicate pricing entries");
+}
 let passed = 0;
 const fail = (message) => { throw new Error(message); };
 for (const page of PAGE_PATHS) {
@@ -21,6 +26,28 @@ for (const page of PAGE_PATHS) {
     if (!html.includes('"@type":"WebPage"')) fail(`Missing structured data: ${route}`);
     if (!html.includes("<main")) fail(`Missing prerendered page content: ${route}`);
     if (!html.includes('property="og:image"')) fail(`Missing Open Graph image: ${route}`);
+    if (page === "/services") {
+      const markup = html.match(/<script id="site-structured-data"[^>]*>(.*?)<\/script>/s);
+      const catalog = JSON.parse(markup[1])["@graph"].find(node => node.hasOfferCatalog).hasOfferCatalog;
+      if (catalog.itemListElement.length !== services.length) fail("Incomplete offer catalog");
+      for (const item of services) {
+        const rate = feed.offers[item.id];
+        const copy = rate[language];
+        const link = new URL(copy.url);
+        const offer = catalog.itemListElement.find(o => o.url === link.href);
+        if (!offer || link.pathname !== route || link.searchParams.get("service") !== item.id ||
+          !html.includes('id="' + link.hash.slice(1) + '"')) fail("Broken offer link " + copy.url);
+        const spec = offer.priceSpecification;
+        const monthly = item.kind === "monthly";
+        if (rate.price !== item.price || rate.startingAt !== !item.fixed ||
+          rate.billing !== (monthly ? "monthly" : "one-time") ||
+          spec[item.fixed ? "price" : "minPrice"] !== rate.price || (spec.unitCode === "MON") !== monthly ||
+          copy.label !== priceLabel(item, language) || !copy.title || !copy.scope ||
+          offer.itemOffered.name !== copy.title || offer.itemOffered.description !== copy.scope) {
+          fail("Inconsistent price or scope for " + copy.url);
+        }
+      }
+    }
     passed++;
   }
 }
@@ -31,3 +58,5 @@ const robots = fs.readFileSync("dist/robots.txt", "utf8");
 if (!robots.includes("Sitemap: https://www.launchedbyalex.com/sitemap.xml")) fail("robots.txt missing sitemap declaration");
 if (!fs.existsSync("dist/og-image.png")) fail("Missing social sharing image");
 console.log(`SEO checks passed: ${passed} English/Spanish pages, canonical/hreflang, JSON-LD, OG, sitemap, robots, image.`);
+
+console.log(`Pricing checks passed for ${services.length} offers in both languages.`);

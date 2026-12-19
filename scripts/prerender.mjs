@@ -10,7 +10,8 @@ import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { MemoryRouter } from "react-router";
 import { createServer } from "vite";
-import { PAGE_PATHS, SITE_URL, getLocalePath, getSeoData, getStructuredData } from "../src/seoConfig.js";
+import { services, priceLabel } from "../src/serviceCatalog.js";
+import { getOfferUrl, PAGE_PATHS, SITE_URL, getLocalePath, getSeoData, getStructuredData } from "../src/seoConfig.js";
 
 const projectDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const distDir = path.join(projectDir, "dist");
@@ -48,6 +49,27 @@ function metadata(pathname) {
   return lines.join("\n    ");
 }
 
+// Public rates and deep links for demo and quote preparation. Rebuilt with the site.
+function pricingFeed() {
+  const offers = {};
+  for (const service of services) {
+    const localized = language => ({
+      title: service[language].title,
+      scope: service[language].scope,
+      label: priceLabel(service, language),
+      url: getOfferUrl(service, language),
+    });
+    offers[service.id] = {
+      price: service.price,
+      billing: service.kind === "monthly" ? "monthly" : "one-time",
+      startingAt: !service.fixed,
+      en: localized("en"),
+      es: localized("es"),
+    };
+  }
+  return JSON.stringify({ currency: "USD", offers }, null, 2) + "\n";
+}
+
 function sitemapXml() {
   const entries = [];
   for (const page of PAGE_PATHS) {
@@ -83,6 +105,7 @@ async function main() {
         console.log(`Prerendered ${pathname} -> ${destination}`);
       }
     }
+    await fs.writeFile(path.join(distDir, "pricing.json"), pricingFeed());
     await fs.writeFile(path.join(distDir, "sitemap.xml"), sitemapXml());
   } finally {
     await server.close();

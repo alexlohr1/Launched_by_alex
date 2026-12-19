@@ -1,6 +1,8 @@
+import ArrowUpRight from "../components/ArrowUpRight";
 import { useState } from "react";
-import { usePageChoice } from "../usePageChoice";
-import { services } from "../serviceCatalog";
+import { usePageChoices } from "../usePageChoice";
+import { categories, getService, normalizeService, priceLabel, selectedPlan, services } from "../serviceCatalog";
+import HostingChoice from "../components/HostingChoice";
 import OrbitArtwork from "../components/OrbitArtwork";
 import Reveal from "../components/Reveal";
 import { useLanguage } from "../LanguageContext";
@@ -10,27 +12,19 @@ function Contact() {
   const { t, language } = useLanguage();
   const contact = t.contact;
 
-  const [selection, setSelection] = usePageChoice("service");
+  const { params, update } = usePageChoices();
+  const selection = normalizeService(params.get("service"));
+  const item = getService(selection);
+  const plan = selectedPlan(item, params.get("plan"));
   const [sending, setSending] = useState(false);
   const [notice, setNotice] = useState("");
   const es = language === "es";
+  const describe = service => service[language].title + " · " + priceLabel(service, language);
   const groups = [
-    {
-      name: es ? "Proyectos puntuales" : "Individual projects",
-      choices: services.map(s => [s.id, s[language].title]),
-    },
-    {
-      name: t.servicesPage.label,
-      choices: [
-        ...t.servicesPage.services.map(s => ["package-" + s.number, s.title]),
-        ["guided", es ? "Sitio con lanzamiento guiado" : "Website with guided launch"],
-      ],
-    },
-    {
-      name: t.servicesPage.ongoing,
-      choices: t.servicesPage.memberships.map(plan =>
-        ["plan-" + plan.price, plan.name + " · $" + plan.price + (es ? "/mes" : "/month")]),
-    },
+    ...categories.map(group => ({
+      name: group[language],
+      choices: services.filter(s => s.group === group.id).map(s => [s.id, s[language].title]),
+    })),
     {
       name: es ? "Otras consultas" : "Other inquiries",
       choices: contact.serviceOptions.map((option,i) => ["general-" + i, option]),
@@ -44,6 +38,13 @@ function Contact() {
     const form = event.currentTarget;
     const data = new FormData(form);
     data.set("service", options.get(selection));
+    if (item) {
+      data.set("service_id", item.id);
+      data.set("price", priceLabel(item, language));
+      if (item.kind === "build") {
+        data.set("plan", plan ? describe(plan) : es ? "Alojamiento propio" : "Own hosting");
+      }
+    }
     setNotice("");
     setSending(true);
     try {
@@ -117,7 +118,11 @@ function Contact() {
                   id="service"
                   name="service"
                   value={options.has(selection) ? selection : ""}
-                  onChange={event => setSelection(event.target.value)}
+                  onChange={event => {
+                    const service = event.target.value;
+                    update({ service, plan: selectedPlan(getService(service), plan?.id)?.id });
+                    setNotice("");
+                  }}
                   required
                 >
                   <option value="" disabled>{contact.chooseService}</option>
@@ -135,42 +140,34 @@ function Contact() {
               </div>
             </div>
 
-            <div className="form-field">
-              <label htmlFor="budget">
-                {contact.budget}
-              </label>
-
-              <div className="select-wrapper">
-                <select
-                  id="budget"
-                  name="budget"
-                  defaultValue=""
-                  required
-                >
-                  <option
-                    value=""
-                    disabled
-                  >
-                    {contact.chooseBudget}
-                  </option>
-
-                  {contact.budgetOptions.map(
-                    (option) => (
-                      <option
-                        key={option}
-                        value={option}
-                      >
-                        {option}
-                      </option>
-                    )
-                  )}
-                </select>
-
-                <span className="select-arrow">
-                  ⌄
-                </span>
+            {item && (
+              <div className="inquiry-offer">
+                <div className="inquiry-title">
+                  <strong>{item[language].title}</strong>
+                  <b>{priceLabel(item, language)}</b>
+                </div>
+                {item.kind === "build" ? (
+                  <HostingChoice item={item} plan={plan} onChange={id => update({ plan: id })} />
+                ) : (
+                  <p className="offer-note">{item[language].scope}</p>
+                )}
               </div>
-            </div>
+            )}
+
+            {!item?.fixed && (
+              <div className="form-field">
+                <label htmlFor="budget">{contact.budget}</label>
+                <div className="select-wrapper">
+                  <select id="budget" name="budget" defaultValue="" required>
+                    <option value="" disabled>{contact.chooseBudget}</option>
+                    {contact.budgetOptions.map(option => (
+                      <option key={option} value={option}>{option}</option>
+                    ))}
+                  </select>
+                  <span className="select-arrow">⌄</span>
+                </div>
+              </div>
+            )}
 
             <div className="form-field">
               <label htmlFor="message">
@@ -194,6 +191,7 @@ function Contact() {
               className="primary-button form-submit"
             >
               {sending ? (es ? "Enviando…" : "Sending…") : contact.send}
+              {!sending && <ArrowUpRight />}
             </button>
 
             <div role="status" className="form-status">{notice && contact[notice]}</div>

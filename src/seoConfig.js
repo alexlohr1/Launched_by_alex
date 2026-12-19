@@ -1,4 +1,4 @@
-import { services } from "./serviceCatalog.js";
+import { offerRoute, services } from "./serviceCatalog.js";
 
 /** The single source of truth for both rendered and static SEO output. */
 export const SITE_URL = "https://www.launchedbyalex.com";
@@ -101,6 +101,11 @@ export function getSeoData(pathname = "/") {
   };
 }
 
+export function getOfferUrl(service, language) {
+  const { pathname, search, hash } = offerRoute(service);
+  return SITE_URL + getLocalePath(pathname, language) + search + hash;
+}
+
 /** Structured data does not invent a physical address, reviews or awards. */
 export function getStructuredData(pathname = "/") {
   const data = getSeoData(pathname);
@@ -162,9 +167,12 @@ export function getStructuredData(pathname = "/") {
         name: data.language === "es" ? "Servicios y precios" : "Services and pricing",
         itemListElement: services.map(service => ({
           "@type": "Offer",
-          url: data.url + "#offer-" + service.id,
+          url: getOfferUrl(service, data.language),
           priceSpecification: {
-            "@type": "PriceSpecification", minPrice: service.price, priceCurrency: "USD",
+            "@type": service.kind === "monthly" ? "UnitPriceSpecification" : "PriceSpecification",
+            priceCurrency: "USD",
+            ...(service.fixed ? { price: service.price } : { minPrice: service.price }),
+            ...(service.kind === "monthly" ? { unitCode: "MON", billingDuration: "P1M" } : {}),
           },
           itemOffered: {
             "@type": "Service",

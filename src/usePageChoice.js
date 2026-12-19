@@ -1,18 +1,23 @@
 import { useSyncExternalStore } from "react";
 import { useLocation, useNavigate } from "react-router";
 
-// The static build has no query string. React Router supplies changes after hydration.
+// During static rendering and hydration the server has no query or fragment.
 const subscribe = () => () => {};
-const staticSearch = () => "";
+const staticLocation = () => "";
 
-export function usePageChoice(key) {
+export function usePageChoices() {
   const { pathname, search, hash } = useLocation();
   const navigate = useNavigate();
-  const current = useSyncExternalStore(subscribe, () => search, staticSearch);
-  const params = new URLSearchParams(current);
-  const choose = value => {
-    params.set(key, value);
-    navigate({ pathname, search: params.toString(), hash }, { replace: true });
+  const query = useSyncExternalStore(subscribe, () => search, staticLocation);
+  const anchor = useSyncExternalStore(subscribe, () => hash, staticLocation);
+  const params = new URLSearchParams(query);
+  const update = (changes, nextHash = hash) => {
+    const next = new URLSearchParams(params);
+    for (const [key, value] of Object.entries(changes)) {
+      if (value) next.set(key, value);
+      else next.delete(key);
+    }
+    navigate({ pathname, search: next.toString(), hash: nextHash }, { replace: true });
   };
-  return [params.get(key) || "", choose];
+  return { params, anchor, update };
 }

@@ -1,7 +1,6 @@
 import { useState } from "react";
-import { usePageChoice } from "../usePageChoice";
 import { useLanguage } from "../LanguageContext";
-import { services } from "../serviceCatalog";
+import { priceLabel, getService } from "../serviceCatalog";
 
 const usd = new Intl.NumberFormat("en-US", {
   style: "currency", currency: "USD", minimumFractionDigits: 0, maximumFractionDigits: 2,
@@ -137,12 +136,13 @@ const examples = [
   { id: "clean", scene: Cleanup, en: "Cleanup", es: "Limpieza" },
 ];
 
-export default function ServiceExamples({ onView }) {
+export const hasExample = id => examples.some(e => e.id === id);
+
+export default function ServiceExamples({ sample, setSample, onView }) {
   const { language } = useLanguage();
   const es = language === "es";
-  const [sample, setSample] = usePageChoice("sample");
   const active = examples.find(e => e.id === sample) || examples[0];
-  const product = services.find(s => s.id === active.id);
+  const product = getService(active.id);
   const Scene = active.scene;
   return (
     <div className="service-examples">
@@ -157,7 +157,7 @@ export default function ServiceExamples({ onView }) {
       <div className="demo-caption">
         <span>{es ? "Ejemplo interactivo" : "Interactive sample"}</span>
         <button type="button" onClick={()=>onView(product.id)}>
-          {product[language].title} · ${product.price}+ ↓
+          {product[language].title} · {priceLabel(product, language)} ↑
         </button>
       </div>
     </div>

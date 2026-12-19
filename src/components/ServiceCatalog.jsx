@@ -1,86 +1,187 @@
-import { useRef, useState } from "react";
+import ArrowUpRight from "./ArrowUpRight";
+import { Fragment, useRef } from "react";
 import { useLanguage } from "../LanguageContext";
-import { categories, services } from "../serviceCatalog";
+import { categories, getService, offerRoute, priceLabel, selectedPlan, services, usd } from "../serviceCatalog";
+import { usePageChoices } from "../usePageChoice";
 import { LocalizedLink as Link } from "./LocalizedLink";
-import ServiceExamples from "./ServiceExamples";
+import HostingChoice from "./HostingChoice";
+import OfferArt from "./OfferArt";
+import ServiceExamples, { hasExample } from "./ServiceExamples";
 
-function ServiceRow({ item, rowRef }) {
+function OfferDetails({ item, plan, onPlan, showExample }) {
   const { language } = useLanguage();
   const es = language === "es";
-  const { title, hook, scope, need, out } = item[language];
+  const { title, scope, need, out } = item[language];
+  const isPlan = item.kind === "monthly";
+  const isBuild = item.kind === "build";
+  const label = isPlan ? (es ? "Plan mensual" : "Monthly plan")
+    : item.id === "launch" ? (es ? "La oferta de tu demo" : "The demo offer")
+    : item.kind === "files" ? (es ? "Solo archivos" : "Files only")
+    : (es ? "Proyecto individual" : "Individual project");
+  const priceType = isPlan ? (es ? "Al mes" : "Each month")
+    : item.fixed ? (es ? "Pago único" : "One-time build")
+    : (es ? "Precio inicial" : "Starting price");
   return (
-    <details className="catalog-row" ref={rowRef} name="service" id={"offer-" + item.id}>
-      <summary>
-        <span className="catalog-title">{title}<small>{hook}</small></span>
-        <span className="catalog-days">{item.days} {es ? "días" : "days"}</span>
-        <span className="catalog-price"><small>{es ? "Desde" : "From"}</small> ${item.price}</span>
-        <span className="catalog-toggle" aria-hidden="true" />
-      </summary>
-      <div className="project-details">
-        <div><h3>{es ? "Qué recibes" : "What you get"}</h3><p>{scope}</p></div>
-        <div><h3>{es ? "Qué necesitamos" : "What you provide"}</h3><p>{need}</p></div>
-        <div><h3>{es ? "Queda fuera" : "Outside this scope"}</h3><p>{out}</p></div>
-        <Link className="primary-button" to={{pathname:"/contact",search:"?service="+item.id,hash:"#inquiry"}}>
-          {es ? "Pedir cotización" : "Request a quote"} ↗︎
-        </Link>
+    <div className="offer-content">
+      <div className="offer-heading">
+        <div>
+          <span className="offer-label">{label}</span>
+          <h2 id="offer-title">{title}</h2>
+        </div>
+        <OfferArt kind={item.kind} />
       </div>
-    </details>
+      <p className="offer-scope">{scope}</p>
+      <div className="offer-price"><span>{priceType}</span><strong>{usd(item.price)}</strong></div>
+      {isBuild && <HostingChoice item={item} plan={plan} onChange={onPlan} />}
+      {item.days && (
+        <div className="offer-time">
+          <span>{es ? "Plazo estimado" : "Estimated turnaround"}</span>
+          <strong>{item.days} {es ? "días" : "days"}</strong>
+        </div>
+      )}
+      <p className="offer-note">
+        {isPlan ? (es ? "El plan se factura cada mes. El diseño del sitio se paga una sola vez."
+          : "This plan is billed monthly. Website design is a separate one-time cost.")
+        : isBuild ? (es ? "Confirmamos el alcance antes de empezar. El dominio y las suscripciones externas se cobran aparte."
+          : "We confirm the scope before starting. Domain registration and third-party subscriptions are separate.")
+        : (es ? "Incluye una ronda de cambios. Confirmamos el alcance y el precio final antes de empezar."
+          : "One revision included. We confirm the final scope and price before starting.")}
+      </p>
+      {need && (
+        <details className="offer-brief">
+          <summary>{es ? "Qué necesitamos y qué queda fuera" : "What to provide and what’s excluded"}</summary>
+          <h3>{es ? "Qué necesitamos" : "What you provide"}</h3>
+          <p>{need}</p>
+          <h3>{es ? "Qué queda fuera" : "Outside this scope"}</h3>
+          <p>{out}</p>
+          <p>{es ? "El plazo comienza cuando acordamos el alcance y recibimos tus materiales."
+            : "Timing starts when we agree on scope and receive your materials."}</p>
+        </details>
+      )}
+      <div className="offer-actions">
+        <Link className="primary-button" to={offerRoute(item, plan, "/contact")}>
+          {es ? "Preparar mi solicitud" : "Start my inquiry"} <ArrowUpRight />
+        </Link>
+        {hasExample(item.id) && <button type="button" onClick={() => showExample(item.id)}>
+          {es ? "Probar ejemplo" : "Try the sample"} ↓
+        </button>}
+      </div>
+    </div>
   );
+}
+
+function focusAndScroll(element) {
+  if (!element) return;
+  element.focus({ preventScroll: true });
+  element.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
 }
 
 export default function ServiceCatalog() {
   const { language } = useLanguage();
   const es = language === "es";
-  const [filter,setFilter] = useState("all");
-  const rows = useRef(new Map());
-  const filtered = services.filter(item => filter==="all" || item.group===filter);
-  const viewScope = id => {
-    const item = services.find(s => s.id===id);
-    if (filter !== "all" && filter !== item.group) setFilter(item.group);
+  const { params, anchor, update } = usePageChoices();
+  const sheet = useRef(null);
+  const choices = useRef(null);
+  const demos = useRef(null);
+  const legacy = anchor === "#hosting" ? "essential" : (anchor.startsWith("#offer-") && anchor !== "#offer-details") ? anchor.slice(7) : "";
+  const launch = getService("launch");
+  const item = getService(params.get("service")) || getService(legacy) || launch;
+  const plan = selectedPlan(item, params.get("plan"));
+  const rows = services.filter(s => s.group === item.group);
+  const sample = params.get("sample");
+  const choose = (next, from = "row") => {
+    const keepPlan = selectedPlan(next, plan?.id);
+    const hash = from === "demo" ? "#offer-details"
+      : anchor === "#examples" || legacy || (!anchor && sample) ? "#catalog" : anchor;
+    update({ service: next.id, plan: keepPlan?.id }, hash);
+    if (from === "category") return;
+    const narrow = window.matchMedia("(max-width: 850px)").matches;
     requestAnimationFrame(() => {
-      const row = rows.current.get(id);
-      if (!row) return;
-      row.open = true;
-      row.querySelector("summary").focus({preventScroll:true});
-      row.scrollIntoView({block:"start"});
+      if (narrow || from === "demo") focusAndScroll(sheet.current);
+      else if (from === "sample") focusAndScroll(choices.current);
+      else if (sheet.current?.getBoundingClientRect().top < 80) {
+        // Near the bottom of a long list the sticky panel can pass behind the navbar.
+        sheet.current.scrollIntoView({ block: "start" });
+      }
     });
+  };
+  const showExample = id => {
+    update({ sample: id }, "#examples");
+    requestAnimationFrame(() => focusAndScroll(demos.current));
   };
 
   return (
     <>
-      <section className="catalog-hero">
-        <div className="catalog-intro">
-          <p className="section-label">{es ? "SERVICIOS" : "SERVICES"}</p>
-          <h1>{es ? "ELIGE TU" : "PICK YOUR"}<br/><span>{es ? "PROYECTO." : "PROJECT."}</span></h1>
-          <p>{es ? "Páginas web, herramientas para tu negocio y análisis de datos. Prueba los ejemplos y compara precios y plazos." :
-            "Websites, business tools and data analysis. Try a live example, compare prices and see what’s included."}</p>
-          <div className="catalog-actions">
-            <a className="primary-button" href="#catalog">{es ? "Ver los " + services.length + " servicios" : "Browse " + services.length + " services"} ↓</a>
-            <a href="#custom">{es ? "A medida" : "Custom work"}</a>
-            <a href="#hosting">{es ? "Alojamiento" : "Hosting"}</a>
-          </div>
+      <section className="price-finder" id="catalog" aria-labelledby="catalog-heading">
+        <div className="price-intro">
+          <h1 id="catalog-heading">
+            {es ? "¿Qué " : "What do you "}<em>{es ? "necesitas?" : "need?"}</em>
+          </h1>
+          <p>
+            {es ? "¿Ya viste tu demo? " : "Already seen your demo? "}
+            <button type="button" onClick={() => choose(launch, "demo")}>
+              {es ? "Ver la oferta de " : "See the "}{usd(launch.price)}{es ? " para publicar tu sitio" : " launch offer"} <ArrowUpRight />
+            </button>
+            <a href="#examples">{es ? "Probar los ejemplos" : "Try the interactive samples"} ↓</a>
+          </p>
         </div>
-        <ServiceExamples onView={viewScope} />
+        <div className="price-categories" ref={choices} tabIndex={-1} role="group"
+          aria-label={es ? "Categorías de servicios" : "Service categories"}>
+          {categories.map(group => (
+            <button key={group.id} type="button" aria-pressed={group.id === item.group}
+              onClick={() => { if (item.group !== group.id) choose(services.find(s => s.group === group.id), "category"); }}>
+              {group[language]}
+            </button>
+          ))}
+        </div>
+        <div className="price-layout">
+          <div className="offer-rows" key={item.group} role="group" aria-label={es ? "Servicios" : "Services"}>
+            {rows.map((s, index) => {
+              const section = s.group === "web" && s.kind !== rows[index - 1]?.kind;
+              return (
+                <Fragment key={s.id}>
+                  {section && <h2 className="offer-subhead">{s.kind === "build"
+                    ? (es ? "Diseñamos y publicamos" : "We build and launch")
+                    : (es ? "Solo archivos · Tú publicas" : "Files only · You publish")}</h2>}
+                  <button id={"offer-" + s.id} type="button" className="offer-row"
+                    aria-pressed={s.id === item.id} aria-controls="offer-details" onClick={() => choose(s)}>
+                    <span>
+                      <strong>{s[language].title}</strong>
+                      {s[language].hook && <small>{s[language].hook}</small>}
+                    </span>
+                    <b>{priceLabel(s, language)}</b>
+                    <span className="offer-arrow" aria-hidden="true">→</span>
+                  </button>
+                </Fragment>
+              );
+            })}
+          </div>
+          <section id="offer-details" className="offer-sheet" tabIndex={-1} ref={sheet} aria-labelledby="offer-title">
+            <OfferDetails key={item.id} item={item} plan={plan} onPlan={id => update({ plan: id })} showExample={showExample} />
+            <button type="button" className="offer-back" onClick={() => focusAndScroll(choices.current)}>
+              ↑ {es ? "Comparar servicios" : "Compare services"}
+            </button>
+          </section>
+        </div>
+        <noscript>
+          <h2>{es ? "Todos los servicios" : "All services"}</h2>
+          {services.map(s => <p key={s.id}><strong>{s[language].title} · {priceLabel(s, language)}</strong> {s[language].scope}</p>)}
+          <a href="mailto:info@launchedbyalex.com">info@launchedbyalex.com</a>
+        </noscript>
       </section>
 
-      <section className="project-catalog" id="catalog" aria-labelledby="catalog-heading">
-        <div className="catalog-header">
-          <h2 id="catalog-heading">{es ? "Servicios y precios" : "Services & pricing"}<span>.</span></h2>
-          <p>{es ? "Precios en USD con una ronda de cambios. El plazo estimado comienza al confirmar el alcance y recibir tus materiales." :
-            "Starting prices in USD include one revision. Timelines begin once we agree on the scope and receive your materials."}</p>
+      <section className="catalog-hero" id="examples" tabIndex={-1} ref={demos} aria-labelledby="examples-heading">
+        <div className="catalog-intro">
+          <p className="section-label">{es ? "EJEMPLOS INTERACTIVOS" : "INTERACTIVE SAMPLES"}</p>
+          <h2 id="examples-heading">{es ? "PRUÉBALO" : "TRY IT"}<br/><span>{es ? "AQUÍ." : "OUT."}</span></h2>
+          <p>{es ? "Ajusta una salida en velero, calcula el precio de unas tarjetas, compara ventas o limpia una hoja de cálculo."
+            : "Plan a sailing trip, price a print run, compare monthly sales or clean up a spreadsheet."}</p>
+          <div className="catalog-actions">
+            <a className="primary-button" href="#catalog">{es ? "Ver servicios y precios" : "See services and pricing"} ↑</a>
+          </div>
         </div>
-        <div className="project-filters" role="group" aria-label={es ? "Filtrar por categoría" : "Filter by category"}>
-          {Object.entries(categories[language]).map(([group,label]) =>
-            <button key={group} type="button" onClick={()=>setFilter(group)} aria-pressed={filter===group}>
-              {label}
-            </button>)}
-          <span role="status">{filtered.length} {es ? "servicios" : "services"}</span>
-        </div>
-        {filtered.map(item=>
-          <ServiceRow key={item.id} item={item} rowRef={node => {
-            if (node) rows.current.set(item.id,node);
-            else rows.current.delete(item.id);
-          }} />)}
+        <ServiceExamples sample={sample} setSample={id => update({ sample: id }, "#examples")}
+          onView={id => choose(getService(id), "sample")} />
       </section>
     </>
   );

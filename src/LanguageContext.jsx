@@ -175,131 +175,10 @@ const translations = {
     },
 
     servicesPage: {
-      label: "CUSTOM PROJECTS",
-      title1: "FROM IDEA",
-      title2: "TO LAUNCH.",
-      description:
-        "Choose a design package below, or start at $999 for original page layouts and a guided website launch.",
-
-      mostPopular: "MOST POPULAR",
-      starting: "STARTING FROM",
-
-      services: [
-        {
-          number: "01",
-          title: "Website Design",
-          price: "$500",
-          description:
-            "A complete, custom-built website for businesses that need a clean, polished digital presence.",
-          features: [
-            "Custom UI/UX Design",
-            "Responsive Development",
-            "Landing Pages",
-            "Business Websites",
-            "Portfolio Websites",
-            "Mobile Optimization",
-          ],
-        },
-        {
-          number: "02",
-          title: "Advanced Website Design",
-          price: "$1,500",
-          featured: true,
-          description:
-            "Custom websites with advanced functionality, interactions, and development tailored to your needs.",
-          features: [
-            "Everything in Website Design",
-            "Custom Development",
-            "Interactive Elements",
-            "Advanced Animations",
-            "Third-Party Integrations",
-            "SEO Foundations",
-            
-          ],
-        },
-        {
-          number: "03",
-          title: "Brand Identity",
-          price: "$750",
-          description:
-            "A cohesive visual identity designed to make your business recognizable.",
-          features: [
-            "Logo Design",
-            "Color System",
-            "Typography",
-            "Brand Direction",
-            "Brand Guidelines",
-            "Social Assets",
-          ],
-        },
-        {
-          number: "04",
-          title: "Creative + Multimedia",
-          price: "$250",
-          description:
-            "Digital creative work that extends your brand beyond the website.",
-          features: [
-            "Digital Graphics",
-            "Social Content",
-            "Marketing Materials",
-            "Motion Graphics",
-            "Presentation Design",
-            "Multimedia Assets",
-          ],
-        },
-      ],
-
-      ongoing: "ONGOING SUPPORT",
-      keep1: "KEEP YOUR SITE",
-      keep2: "IN ORBIT.",
-      keepDescription:
-        "Hosting, maintenance, updates, and support after launch.",
-
-      recommended: "RECOMMENDED",
-      month: "/ MONTH",
-      getStarted: "GET STARTED ↗︎",
-
-      memberships: [
-        {
-          name: "ESSENTIAL",
-          price: "49",
-          features: [
-            "Managed Hosting",
-            "SSL Security",
-            "Routine Backups",
-            "Software Updates",
-            "Basic Support",
-          ],
-        },
-        {
-          name: "LAUNCH+",
-          price: "99",
-          featured: true,
-          features: [
-            "Everything in Essential",
-            "Minor Content Updates",
-            "Performance Monitoring",
-            "Priority Support",
-            "Monthly Site Check",
-          ],
-        },
-        {
-          name: "PRO",
-          price: "199",
-          features: [
-            "Everything in Launch+",
-            "Up to 2 Hours of Site Updates / Month",
-            "Monthly Analytics Review",
-            "Priority Support",
-            "Priority Scheduling",
-          ],
-        },
-      ],
-
       unsure: "NOT SURE WHAT YOU NEED?",
       unsureDescription:
         "Tell us what you're trying to build. We'll figure out the right approach together.",
-      talk: "Contact Us ↗︎",
+      talk: "Contact Us",
     },
 
     process: {
@@ -392,7 +271,7 @@ const translations = {
       messagePlaceholder:
         "What are you looking to build?",
 
-      send: "SEND PROJECT INQUIRY ↗︎",
+      send: "SEND PROJECT INQUIRY",
       privacyNote:
         "Please leave out passwords, payment details and private customer data.",
 
@@ -579,130 +458,10 @@ const translations = {
     },
 
     servicesPage: {
-      label: "PROYECTOS A MEDIDA",
-      title1: "DE LA IDEA",
-      title2: "AL LANZAMIENTO.",
-      description:
-        "Elige uno de los paquetes de diseño o pide un sitio con diseños de página originales y acompañamiento durante la publicación desde $999.",
-
-      mostPopular: "MÁS POPULAR",
-      starting: "DESDE",
-
-      services: [
-        {
-          number: "01",
-          title: "Diseño Web",
-          price: "$500",
-          description:
-            "Un sitio web completo y personalizado para negocios que necesitan una presencia digital limpia y profesional.",
-          features: [
-            "Diseño UX/UI personalizado",
-            "Desarrollo Adaptable",
-            "Landing Pages",
-            "Sitios para Negocios",
-            "Portafolios",
-            "Optimización Móvil",
-          ],
-        },
-        {
-          number: "02",
-          title: "Diseño Web Avanzado",
-          price: "$1,500",
-          featured: true,
-          description:
-            "Sitios web personalizados con funcionalidad avanzada, interacciones y desarrollo adaptado a tus necesidades.",
-          features: [
-            "Todo en Diseño Web",
-            "Desarrollo Personalizado",
-            "Elementos Interactivos",
-            "Animaciones Avanzadas",
-            "Integraciones con servicios externos",
-            "Fundamentos de SEO",
-          ],
-        },
-        {
-          number: "03",
-          title: "Identidad de Marca",
-          price: "$750",
-          description:
-            "Una identidad visual cohesiva diseñada para hacer que tu negocio sea reconocible.",
-          features: [
-            "Diseño de Logotipo",
-            "Sistema de Colores",
-            "Tipografía",
-            "Dirección de Marca",
-            "Guía de Marca",
-            "Contenido para Redes",
-          ],
-        },
-        {
-          number: "04",
-          title: "Creatividad + Multimedia",
-          price: "$250",
-          description:
-            "Contenido digital creativo que lleva tu marca más allá del sitio web.",
-          features: [
-            "Gráficos Digitales",
-            "Contenido Social",
-            "Materiales de Marketing",
-            "Motion Graphics",
-            "Diseño de Presentaciones",
-            "Contenido Multimedia",
-          ],
-        },
-      ],
-
-      ongoing: "SOPORTE CONTINUO",
-      keep1: "MANTÉN TU SITIO",
-      keep2: "EN ÓRBITA.",
-      keepDescription:
-        "Hosting, mantenimiento, actualizaciones y soporte después del lanzamiento.",
-
-      recommended: "RECOMENDADO",
-      month: "/ MES",
-      getStarted: "COMENZAR ↗︎",
-
-      memberships: [
-        {
-          name: "ESENCIAL",
-          price: "49",
-          features: [
-            "Hosting Administrado",
-            "Seguridad SSL",
-            "Copias de Seguridad",
-            "Actualizaciones de Software",
-            "Soporte Básico",
-          ],
-        },
-        {
-          name: "LAUNCH+",
-          price: "99",
-          featured: true,
-          features: [
-            "Todo en Esencial",
-            "Actualizaciones Menores de Contenido",
-            "Monitoreo de Rendimiento",
-            "Soporte Prioritario",
-            "Revisión Mensual del Sitio",
-          ],
-        },
-        {
-          name: "PRO",
-          price: "199",
-          features: [
-            "Todo en Launch+",
-            "Hasta 2 Horas de Actualizaciones al Mes",
-            "Revisión mensual de analítica web",
-            "Soporte Prioritario",
-            "Programación Prioritaria",
-          ],
-        },
-      ],
-
       unsure: "¿NO SABES QUÉ NECESITAS?",
       unsureDescription:
         "Cuéntanos qué quieres crear. Juntos encontraremos el enfoque adecuado.",
-      talk: "Contáctanos ↗︎",
+      talk: "Contáctanos",
     },
 
     process: {
@@ -795,7 +554,7 @@ const translations = {
       messagePlaceholder:
         "¿Qué estás buscando crear?",
 
-      send: "ENVIAR SOLICITUD ↗︎",
+      send: "ENVIAR SOLICITUD",
       privacyNote:
         "No incluyas contraseñas, datos de pago ni información privada de clientes.",
 
