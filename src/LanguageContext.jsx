@@ -11,7 +11,7 @@ const translations = {
       work: "Work",
       services: "Services",
       process: "Process",
-      about: "Team",
+      about: "Alex",
       contact: "Contact",
       start: "Start a Project",
     },
@@ -122,7 +122,7 @@ const translations = {
         ["03", "LAUNCH", "Take off into the world."],
       ],
 
-      meetTeam: "Meet the Team ↗︎",
+      meetAlex: "Meet Alex ↗︎",
       ourProcess: "Our Process",
       haveIdea: "HAVE AN IDEA?",
       lets: "LET'S",
@@ -175,11 +175,11 @@ const translations = {
     },
 
     servicesPage: {
-      label: "SERVICES",
+      label: "CUSTOM PROJECTS",
       title1: "FROM IDEA",
       title2: "TO LAUNCH.",
       description:
-        "Flexible options designed for businesses at every stage.",
+        "Choose a design package below, or start at $999 for original page layouts and a guided website launch.",
 
       mostPopular: "MOST POPULAR",
       starting: "STARTING FROM",
@@ -348,37 +348,12 @@ const translations = {
     },
 
     about: {
-      label: "TEAM",
-      title1: "BEHIND THE",
-      title2: "LAUNCH.",
-      description:
-        "The people helping turn ideas into brands, websites, and digital experiences.",
-
-      alexRole: "FOUNDER / DESIGNER / DEVELOPER",
-      alexLead: "",
-      alexText1:
-        "Leading the creative and technical direction of each project, from website design and development to branding, ensuring every digital experience is functional, distinctive, and aligned with the client’s goals.",
-      alexText2:
-        "Every project is approached as a collaboration, combining creative direction, design, development, and strategy.",
-      workWithUs: "Work With Us ↗︎",
-
-      team: "THE TEAM",
-      people1: "PEOPLE BEHIND",
-      people2: "THE LAUNCH.",
-
-      salesRole: "SALES / CUSTOMER SUPPORT",
-
-      jenny:
-        "Helping clients find the right services, understand the process, and stay connected from the first conversation through launch.",
-
-      debbie:
-        "Supporting clients throughout their experience and helping make communication, project coordination, and ongoing support simple.",
-
-      together: "LET'S WORK TOGETHER",
-      ready: "READY TO START?",
-      readyDescription:
-        "Tell us what you're working on and let's see what we can create together.",
-      start: "Start a Project ↗︎",
+      label: "BEHIND THE LAUNCH",
+      title1: "MEET",
+      description: "I’m Alex, the designer and developer behind Launched by Alex in Miami. When you reach out, you’re talking to the person building your project.",
+      approach: "I start with what your customer needs to do, whether that’s comparing services, getting a quote or booking a visit. Then I design the pages, build the tools and test the details on desktop and mobile.",
+      portrait: "Alex, founder of Launched by Alex",
+      role: "FOUNDER   /   DESIGNER   /   DEVELOPER",
     },
 
     contact: {
@@ -397,12 +372,9 @@ const translations = {
       chooseService: "Choose a service",
 
       serviceOptions: [
-        "Website Design",
-        "Website Design + Development",
-        "Brand Identity",
-        "Creative & Multimedia",
-        "Hosting & Maintenance",
-        "Something Else",
+        "Website design and development",
+        "Hosting and maintenance",
+        "Something else",
       ],
 
       budget: "ESTIMATED BUDGET",
@@ -421,8 +393,8 @@ const translations = {
         "What are you looking to build?",
 
       send: "SEND PROJECT INQUIRY ↗︎",
-      development:
-        "The form is currently in development mode.",
+      privacyNote:
+        "Please leave out passwords, payment details and private customer data.",
 
       direct: "DIRECT CONTACT",
       phone: "PHONE",
@@ -443,7 +415,7 @@ const translations = {
       work: "Proyectos",
       services: "Servicios",
       process: "Proceso",
-      about: "Equipo",
+      about: "Alex",
       contact: "Contacto",
       start: "Iniciar Proyecto",
     },
@@ -554,7 +526,7 @@ const translations = {
         ["03", "LANZAR", "Llevarlo al mundo."],
       ],
 
-      meetTeam: "Conoce al Equipo ↗︎",
+      meetAlex: "Conoce a Alex ↗︎",
       ourProcess: "Nuestro Proceso",
       haveIdea: "¿TIENES UNA IDEA?",
       lets: "VAMOS A",
@@ -607,11 +579,11 @@ const translations = {
     },
 
     servicesPage: {
-      label: "SERVICIOS",
+      label: "PROYECTOS A MEDIDA",
       title1: "DE LA IDEA",
       title2: "AL LANZAMIENTO.",
       description:
-        "Opciones flexibles diseñadas para negocios en cualquier etapa.",
+        "Elige uno de los paquetes de diseño o pide un sitio con diseños de página originales y acompañamiento durante la publicación desde $999.",
 
       mostPopular: "MÁS POPULAR",
       starting: "DESDE",
@@ -779,37 +751,12 @@ const translations = {
     },
 
     about: {
-      label: "EQUIPO",
-      title1: "DETRÁS DEL",
-      title2: "LANZAMIENTO.",
-      description:
-        "Las personas que ayudan a convertir ideas en marcas, sitios web y experiencias digitales.",
-
-      alexRole: "FUNDADOR / DISEÑADOR / DESARROLLADOR",
-      alexLead: "",
-      alexText1:
-        "Encargado de la dirección creativa y técnica de cada proyecto, desde el diseño y desarrollo web hasta la identidad de marca, creando experiencias digitales funcionales, distintivas y alineadas con los objetivos de cada cliente.",
-      alexText2:
-        "Cada proyecto se desarrolla como una colaboración que combina dirección creativa, diseño, desarrollo y estrategia.",
-      workWithUs: "Trabaja con Nosotros ↗︎",
-
-      team: "EL EQUIPO",
-      people1: "PERSONAS DETRÁS",
-      people2: "DEL LANZAMIENTO.",
-
-      salesRole: "VENTAS / ATENCIÓN AL CLIENTE",
-
-      jenny:
-        "Ayudando a los clientes a encontrar los servicios adecuados, entender el proceso y mantenerse conectados desde la primera conversación hasta el lanzamiento.",
-
-      debbie:
-        "Apoyando a los clientes durante toda su experiencia y haciendo que la comunicación, coordinación del proyecto y soporte continuo sean simples.",
-
-      together: "TRABAJEMOS JUNTOS",
-      ready: "¿LISTO PARA EMPEZAR?",
-      readyDescription:
-        "Cuéntanos en qué estás trabajando y veamos qué podemos crear juntos.",
-      start: "Iniciar Proyecto ↗︎",
+      label: "DETRÁS DE LAUNCHED BY ALEX",
+      title1: "SOY",
+      description: "Soy Alex, diseñador y desarrollador en Miami y fundador de Launched by Alex. Cuando me escribes, hablas directamente con la persona que va a crear tu proyecto.",
+      approach: "Empiezo por lo que tu cliente necesita hacer, ya sea comparar servicios, pedir una cotización o reservar una cita. Después diseño las páginas, desarrollo las herramientas y pruebo cada detalle en computadora y móvil.",
+      portrait: "Alex, fundador de Launched by Alex",
+      role: "FUNDADOR   /   DISEÑADOR   /   DESARROLLADOR",
     },
 
     contact: {
@@ -828,12 +775,9 @@ const translations = {
       chooseService: "Selecciona un servicio",
 
       serviceOptions: [
-        "Diseño Web",
-        "Diseño Web Avanzado",
-        "Identidad de Marca",
-        "Creatividad y Multimedia",
-        "Hosting y Mantenimiento",
-        "Algo Diferente",
+        "Diseño y desarrollo web",
+        "Hosting y mantenimiento",
+        "Otro servicio",
       ],
 
       budget: "PRESUPUESTO ESTIMADO",
@@ -852,8 +796,8 @@ const translations = {
         "¿Qué estás buscando crear?",
 
       send: "ENVIAR SOLICITUD ↗︎",
-      development:
-        "El formulario está actualmente en modo de desarrollo.",
+      privacyNote:
+        "No incluyas contraseñas, datos de pago ni información privada de clientes.",
 
       direct: "CONTACTO DIRECTO",
       phone: "TELÉFONO",
@@ -870,13 +814,13 @@ const translations = {
 };
 
 export function LanguageProvider({ children }) {
-  const { pathname } = useLocation();
+  const { pathname, search, hash } = useLocation();
   const navigate = useNavigate();
   const language = pathname === "/es" || pathname.startsWith("/es/") ? "es" : "en";
   const setLanguage = (nextLanguage) => {
     if (nextLanguage !== "en" && nextLanguage !== "es") return;
     const basePath = language === "es" ? pathname.slice(3) || "/" : pathname;
-    navigate(getLocalePath(basePath, nextLanguage));
+    navigate({ pathname: getLocalePath(basePath, nextLanguage), search, hash });
   };
   useEffect(() => { document.documentElement.lang = language; }, [language]);
   return (

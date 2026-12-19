@@ -1,32 +1,34 @@
-import OrbitArtwork from "../components/OrbitArtwork";
+import ServiceCatalog from "../components/ServiceCatalog";
 import { LocalizedLink as Link } from "../components/LocalizedLink";
 import Reveal from "../components/Reveal";
 import { useLanguage } from "../LanguageContext";
 import SEO from "../components/SEO";
 
 function Services() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const page = t.servicesPage;
 
   return (
     <main>
       <SEO path="/services" />
-      <section className="page-hero page-hero--illustrated">
+      <ServiceCatalog />
+      <section id="custom" className="page-hero page-hero--illustrated catalog-custom">
         <p className="section-label">
           {page.label}
         </p>
 
-        <h1>
+        <h2>
           {page.title1}
           <br />
           <span>
             {page.title2}
           </span>
-        </h1>
+        </h2>
 
-        <p>
-          {page.description}
-        </p>
+        <p className="custom-offer">{page.description}</p>
+        <Link className="primary-button" to={{ pathname: "/contact", search: "?service=guided", hash: "#inquiry" }}>
+          {language === "es" ? "Consultar sobre el lanzamiento" : "Discuss a guided launch"} ↗︎
+        </Link>
         <div className="launch-illustration launch-scene" aria-hidden="true">
           <svg viewBox="0 0 440 450" role="presentation" focusable="false">
             <defs><linearGradient id="rocketHull" x1="0" x2="1"><stop stopColor="#92969d"/><stop offset=".42" stopColor="#fff"/><stop offset="1" stopColor="#9da2a9"/></linearGradient><linearGradient id="rocketFire" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#fff8db"/><stop offset=".4" stopColor="#ffb337"/><stop offset="1" stopColor="#ff5b13" stopOpacity="0"/></linearGradient></defs>
@@ -41,7 +43,7 @@ function Services() {
         </div>
       </section>
 
-      <section className="content-section">
+      <section className="content-section custom-packages">
         <div className="services-grid">
           {page.services.map(
             (service) => (
@@ -94,13 +96,16 @@ function Services() {
                     {service.price}
                   </strong>
                 </div>
+                <Link className="package-link" to={{ pathname: "/contact", search: "?service=package-" + service.number, hash: "#inquiry" }}>
+                  {page.getStarted}
+                </Link>
               </Reveal>
             )
           )}
         </div>
       </section>
 
-      <section className="content-section memberships">
+      <section className="content-section memberships" id="hosting">
         <Reveal>
           <p className="section-label">
             {page.ongoing}
@@ -197,7 +202,7 @@ function Membership({
         )}
       </ul>
 
-      <Link to="/contact">
+      <Link to={{ pathname: "/contact", search: "?service=plan-" + membership.price, hash: "#inquiry" }}>
         {page.getStarted}
       </Link>
     </Reveal>

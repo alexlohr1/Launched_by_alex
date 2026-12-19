@@ -325,7 +325,7 @@ function Home() {
                 to="/team"
                 className="primary-button"
               >
-                {home.meetTeam}
+                {home.meetAlex}
               </Link>
 
               <Link

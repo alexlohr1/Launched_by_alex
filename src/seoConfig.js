@@ -1,3 +1,5 @@
+import { services } from "./serviceCatalog.js";
+
 /** The single source of truth for both rendered and static SEO output. */
 export const SITE_URL = "https://www.launchedbyalex.com";
 export const BRAND = "Launched by Alex";
@@ -6,7 +8,7 @@ export const BREADCRUMB_LABELS = {
   "/work": { en: "Work", es: "Proyectos" },
   "/services": { en: "Services", es: "Servicios" },
   "/process": { en: "Process", es: "Proceso" },
-  "/team": { en: "Team", es: "Equipo" },
+  "/team": { en: "Alex", es: "Alex" },
   "/contact": { en: "Contact", es: "Contacto" },
 };
 
@@ -33,12 +35,12 @@ export const seoPages = {
   },
   "/services": {
     en: {
-      title: "Web Design, Branding & Hosting Services | Launched by Alex",
-      description: "Explore custom web design, responsive development, branding, multimedia, hosting, and ongoing website support from Launched by Alex.",
+      title: "Web Design, Business Tools & Pricing | Launched by Alex",
+      description: "Try four interactive examples and compare prices for web design, calculators, data dashboards, spreadsheet cleanup, content, branding and hosting.",
     },
     es: {
-      title: "Diseño Web, Branding y Hosting | Launched by Alex",
-      description: "Descubre nuestros servicios de diseño y desarrollo web, identidad de marca, contenido multimedia, alojamiento web y mantenimiento de sitios web.",
+      title: "Diseño web, herramientas y precios | Launched by Alex",
+      description: "Prueba cuatro ejemplos y compara precios de diseño web, cotizadores, paneles de ventas, hojas de cálculo, contenido, identidad de marca y alojamiento.",
     },
   },
   "/process": {
@@ -53,12 +55,12 @@ export const seoPages = {
   },
   "/team": {
     en: {
-      title: "Meet Our Creative Web Design Team | Launched by Alex",
-      description: "Meet the people behind Launched by Alex and learn how our team brings together web design, development, branding, and client support.",
+      title: "Meet Alex, Miami Web Designer & Developer | Launched by Alex",
+      description: "Meet Alex, the Miami designer and developer behind Launched by Alex. Work directly with the founder on websites, data projects and business tools.",
     },
     es: {
-      title: "Conoce a Nuestro Equipo Creativo | Launched by Alex",
-      description: "Conoce al equipo de Launched by Alex y descubre cómo combinamos diseño web, desarrollo, branding y atención al cliente.",
+      title: "Conoce a Alex, diseñador y desarrollador web | Launched by Alex",
+      description: "Conoce a Alex, diseñador y desarrollador web en Miami. Trabaja directamente con el fundador de Launched by Alex en tu próximo proyecto digital.",
     },
   },
   "/contact": {
@@ -154,8 +156,24 @@ export function getStructuredData(pathname = "/") {
     graph.push({
       "@type": "Service",
       "@id": `${data.url}#service`,
-      name: data.language === "es" ? "Diseño y desarrollo de sitios web" : "Custom website design and development",
-      serviceType: data.language === "es" ? "Diseño y desarrollo web" : "Web design and development",
+      name: BREADCRUMB_LABELS["/services"][data.language],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: data.language === "es" ? "Servicios y precios" : "Services and pricing",
+        itemListElement: services.map(service => ({
+          "@type": "Offer",
+          url: data.url + "#offer-" + service.id,
+          priceSpecification: {
+            "@type": "PriceSpecification", minPrice: service.price, priceCurrency: "USD",
+          },
+          itemOffered: {
+            "@type": "Service",
+            name: service[data.language].title,
+            description: service[data.language].scope,
+            provider: { "@id": orgId },
+          },
+        })),
+      },
       provider: { "@id": orgId },
       url: data.url,
       description: data.description,

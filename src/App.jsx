@@ -18,6 +18,7 @@ import "./App.css";
 import "./refinements.css";
 import "./round3.css";
 import "./final-polish.css";
+import "./catalog.css";
 
 function App() {
   return (
