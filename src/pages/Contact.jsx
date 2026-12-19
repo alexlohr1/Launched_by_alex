@@ -1,7 +1,7 @@
 import ArrowUpRight from "../components/ArrowUpRight";
 import { useState } from "react";
 import { usePageChoices } from "../usePageChoice";
-import { categories, getService, normalizeService, priceLabel, selectedPlan, services } from "../serviceCatalog";
+import { categories, getService, normalizeService, priceLabel, publication, selectedPlan, services } from "../serviceCatalog";
 import HostingChoice from "../components/HostingChoice";
 import OrbitArtwork from "../components/OrbitArtwork";
 import Reveal from "../components/Reveal";
@@ -41,7 +41,11 @@ function Contact() {
     if (item) {
       data.set("service_id", item.id);
       data.set("price", priceLabel(item, language));
-      if (item.kind === "build") {
+      if (item.group === "web") {
+        const studio = publication(item, params.get("publish")) === "studio";
+        data.set("publish", studio
+          ? (item.kind === "build" ? (es ? "Publicación incluida" : "Studio launch included") : (es ? "Cotizar publicación" : "Quote launch separately"))
+          : (es ? "Publicación por el cliente" : "Client will publish"));
         data.set("plan", plan ? describe(plan) : es ? "Alojamiento propio" : "Own hosting");
       }
     }
@@ -120,7 +124,9 @@ function Contact() {
                   value={options.has(selection) ? selection : ""}
                   onChange={event => {
                     const service = event.target.value;
-                    update({ service, plan: selectedPlan(getService(service), plan?.id)?.id });
+                    const next = getService(service);
+                    update({ service, plan: selectedPlan(next, plan?.id)?.id,
+                      publish: next?.group === "web" ? params.get("publish") : undefined });
                     setNotice("");
                   }}
                   required
@@ -146,7 +152,7 @@ function Contact() {
                   <strong>{item[language].title}</strong>
                   <b>{priceLabel(item, language)}</b>
                 </div>
-                {item.kind === "build" ? (
+                {item.group === "web" ? (
                   <HostingChoice item={item} plan={plan} onChange={id => update({ plan: id })} />
                 ) : (
                   <p className="offer-note">{item[language].scope}</p>

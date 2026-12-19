@@ -12,13 +12,13 @@ export const services = [
     id: "launch", group: "web", kind: "build", price: 999, fixed: true,
     en: {
       title: "Custom website launch",
-      hook: "Custom design and publication",
-      scope: "We build your custom site, connect the inquiry form, test on mobile and desktop, and publish on your domain. Already have a demo? We’ll finish it with your approved content.",
+      hook: "Custom design with launch included",
+      scope: "We build your custom site, connect the inquiry form, test on mobile and desktop, and include the option to launch on your domain. Already have a demo? We’ll finish it with your approved content.",
     },
     es: {
       title: "Sitio web a medida y publicación",
-      hook: "Diseño personalizado y publicación",
-      scope: "Creamos tu sitio, conectamos el formulario, lo probamos en móvil y computadora y lo publicamos en tu dominio. Si ya viste tu demo, la terminamos con tu contenido aprobado.",
+      hook: "Diseño a medida con publicación incluida",
+      scope: "Creamos tu sitio, conectamos el formulario, lo probamos en móvil y computadora y podemos publicarlo en tu dominio sin costo adicional. Si ya viste tu demo, la terminamos con tu contenido aprobado.",
     },
   },
   {
@@ -39,16 +39,16 @@ export const services = [
     en: {
       title: "One landing page",
       hook: "One offer, up to five sections",
-      scope: "A single page with up to five sections, your copy and images, and a form connected to an existing endpoint. We deliver the source files. You publish.",
+      scope: "A single page with up to five sections, your copy and images, and a form connected to an existing endpoint. You get the source files, with optional hosting and launch support.",
       need: "A short brief, finished copy, brand assets and your form destination.",
-      out: "New branding, booking systems, hosting and paid integrations.",
+      out: "New branding, booking systems and paid integrations.",
     },
     es: {
       title: "Página de destino",
       hook: "Una oferta, hasta cinco secciones",
-      scope: "Una página de hasta cinco secciones con tus textos e imágenes y un formulario conectado al sistema que ya usas. Entregamos los archivos y tú publicas.",
+      scope: "Una página de hasta cinco secciones con tus textos e imágenes y un formulario conectado al sistema que ya usas. Recibes los archivos con opciones de alojamiento y publicación.",
       need: "Una descripción del objetivo, los textos finales, el material de marca y el destino del formulario.",
-      out: "Nueva identidad de marca, sistemas de reservas, alojamiento e integraciones de pago.",
+      out: "Nueva identidad de marca, sistemas de reservas e integraciones de pago.",
     },
   },
   {
@@ -56,16 +56,16 @@ export const services = [
     en: {
       title: "Five-page template",
       hook: "Existing layout, ready to publish",
-      scope: "Five pages built from one existing layout system with your finished copy and images, a contact form and mobile checks. You get the files and publishing instructions. You handle the launch.",
+      scope: "Five pages built from one existing layout system with your finished copy and images, a contact form and mobile checks. You get the files and instructions. Hosting and launch support are optional.",
       need: "Final page copy, approved images, brand colors and your existing contact endpoint.",
-      out: "Original brand design, custom applications, ecommerce and monthly hosting.",
+      out: "Original brand design, custom applications and ecommerce.",
     },
     es: {
       title: "Plantilla de cinco páginas",
       hook: "Diseño base listo para publicar",
-      scope: "Cinco páginas con un diseño base, tus textos e imágenes finales, un formulario y pruebas en móvil. Recibes los archivos y una guía. Tú publicas el sitio.",
+      scope: "Cinco páginas con un diseño base, tus textos e imágenes finales, un formulario y pruebas en móvil. Recibes los archivos y una guía. El alojamiento y la publicación son opcionales.",
       need: "Textos finales, imágenes autorizadas, colores de marca y un sistema para recibir formularios.",
-      out: "Creación de marca, aplicaciones a medida, comercio electrónico y alojamiento mensual.",
+      out: "Creación de marca, aplicaciones a medida y comercio electrónico.",
     },
   },
   {
@@ -361,12 +361,18 @@ export function priceLabel(item, language) {
 }
 
 export function selectedPlan(item, id) {
-  return item?.kind === "build" ? plans.find(plan => plan.id === id) : undefined;
+  return item?.group === "web" ? plans.find(plan => plan.id === id) : undefined;
 }
 
-export function offerRoute(item, plan, target = "/services") {
+export function publication(item, choice) {
+  if (item?.group !== "web") return undefined;
+  return ["self", "studio"].includes(choice) ? choice : item.kind === "build" ? "studio" : "self";
+}
+
+export function offerRoute(item, plan, target = "/services", publish) {
   const params = new URLSearchParams({ service: item.id });
   if (selectedPlan(item, plan?.id)) params.set("plan", plan.id);
+  if (publish && publication(item, publish) === publish) params.set("publish", publish);
   return {
     pathname: target,
     search: "?" + params.toString(),

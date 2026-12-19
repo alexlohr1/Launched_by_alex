@@ -374,3 +374,12 @@
   .offer-heading { gap: 6px; }
   .offer-heading .launch-scene { width: 62px; }
 }
+.care-summary .launch-note { color: #ffb88f; }
+.care-choice + .care-choice { margin-top: 10px; }
+@media (min-width: 571px) {
+  .care-choice select { width: 220px; }
+  .care-choice { flex-wrap: wrap; }
+}
+@media (min-width: 571px) and (max-width: 1100px) {
+  .care-choice select { width: 100%; max-width: 100%; }
+}
