@@ -1,7 +1,7 @@
 import ArrowUpRight from "./ArrowUpRight";
 import { Fragment, useRef } from "react";
 import { useLanguage } from "../LanguageContext";
-import { categories, getService, offerRoute, priceLabel, publication, selectedPlan, services, usd } from "../serviceCatalog";
+import { categories, getService, launchFee, offerRoute, priceLabel, publication, selectedPlan, services, turnaround, usd } from "../serviceCatalog";
 import { usePageChoices } from "../usePageChoice";
 import { LocalizedLink as Link } from "./LocalizedLink";
 import HostingChoice from "./HostingChoice";
@@ -33,19 +33,17 @@ function OfferDetails({ item, plan, publish, onPlan, showExample }) {
       <p className="offer-scope">{scope}</p>
       <div className="offer-price"><span>{priceType}</span><strong>{usd(item.price)}</strong></div>
       {item.group === "web" && <HostingChoice item={item} plan={plan} onChange={onPlan} />}
-      {item.days && (
-        <div className="offer-time">
-          <span>{es ? "Plazo estimado" : "Estimated turnaround"}</span>
-          <strong>{item.days} {es ? "días" : "days"}</strong>
-        </div>
-      )}
+      <div className="offer-time">
+        <span>{isPlan ? (es ? "Activación" : "Setup time") : (es ? "Plazo estimado" : "Estimated turnaround")}</span>
+        <strong>{turnaround[language]}</strong>
+      </div>
       <p className="offer-note">
-        {isPlan ? (es ? "El plan se factura cada mes. El diseño del sitio se paga una sola vez."
-          : "This plan is billed monthly. Website design is a separate one-time cost.")
-        : isBuild ? (es ? "Confirmamos el alcance antes de empezar. El dominio y las suscripciones externas se cobran aparte."
-          : "We confirm the scope before starting. Domain registration and third-party subscriptions are separate.")
-        : (es ? "Incluye una ronda de cambios. Confirmamos el alcance y el precio final antes de empezar."
-          : "One revision included. We confirm the final scope and price before starting.")}
+        {isPlan ? (es ? "La activación comienza cuando recibimos los accesos necesarios. El plan se factura cada mes."
+          : "Setup starts once we have the access we need. The plan is billed monthly.")
+        : isBuild ? (es ? "El plazo comienza al confirmar el alcance y recibir tu contenido. El dominio y las suscripciones externas se cobran aparte."
+          : "Timing starts once we agree on scope and receive your content. Domain registration and third-party subscriptions are separate.")
+        : (es ? "Incluye una ronda de cambios. El plazo comienza al confirmar el alcance y el precio y recibir tus materiales."
+          : "One revision included. Timing starts once we agree on scope and price and have your materials.")}
       </p>
       {need && (
         <details className="offer-brief">
@@ -54,8 +52,6 @@ function OfferDetails({ item, plan, publish, onPlan, showExample }) {
           <p>{need}</p>
           <h3>{es ? "Qué queda fuera" : "Outside this scope"}</h3>
           <p>{out}</p>
-          <p>{es ? "El plazo comienza cuando acordamos el alcance y recibimos tus materiales."
-            : "Timing starts when we agree on scope and receive your materials."}</p>
         </details>
       )}
       <div className="offer-actions">
@@ -143,7 +139,7 @@ export default function ServiceCatalog() {
                 <Fragment key={s.id}>
                   {section && <h2 className="offer-subhead">{s.kind === "build"
                     ? (es ? "Publicación incluida" : "Launch included")
-                    : (es ? "Publicación opcional" : "Optional launch support")}</h2>}
+                    : (es ? `Publicación opcional · ${usd(launchFee)}` : `Optional launch · ${usd(launchFee)}`)}</h2>}
                   <button id={"offer-" + s.id} type="button" className="offer-row"
                     aria-pressed={s.id === item.id} aria-controls="offer-details" onClick={() => choose(s)}>
                     <span>

@@ -255,6 +255,7 @@
 .offer-price, .care-choice, .offer-time { font-size: 16px; font-weight: 700; }
 .offer-price { border-top: 1px solid var(--price-rule); padding-top: 20px; }
 .offer-price strong { font-size: 26px; letter-spacing: -.05em; color: #ff8955; }
+.offer-time strong { white-space: nowrap; }
 .care-choice, .offer-time { margin: 16px 0 10px; }
 .care-choice select {
   font-size: 14px; padding: 10px; min-height: 43px; min-width: 0; max-width: 65%; color-scheme: dark;

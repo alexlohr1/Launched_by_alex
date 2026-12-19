@@ -7,6 +7,9 @@ export const categories = [
   { id: "hosting", en: "Hosting & care", es: "Alojamiento y soporte" },
 ];
 
+export const launchFee = 49;
+export const turnaround = { en: "24–48 hours", es: "24–48 horas" };
+
 export const services = [
   {
     id: "launch", group: "web", kind: "build", price: 999, fixed: true,
@@ -35,7 +38,7 @@ export const services = [
     },
   },
   {
-    id: "page", group: "web", kind: "files", price: 145, days: 3,
+    id: "page", group: "web", kind: "files", price: 145,
     en: {
       title: "One landing page",
       hook: "One offer, up to five sections",
@@ -52,7 +55,7 @@ export const services = [
     },
   },
   {
-    id: "starter", group: "web", kind: "files", price: 395, days: 7,
+    id: "starter", group: "web", kind: "files", price: 395,
     en: {
       title: "Five-page template",
       hook: "Existing layout, ready to publish",
@@ -91,7 +94,7 @@ export const services = [
     },
   },
   {
-    id: "slides", group: "brand", kind: "project", price: 145, days: 4,
+    id: "slides", group: "brand", kind: "project", price: 145,
     en: {
       title: "Presentation redesign",
       scope: "Up to ten slides redesigned in editable PowerPoint with two reusable layouts and a PDF copy. Includes up to two simple charts using your data.",
@@ -106,7 +109,7 @@ export const services = [
     },
   },
   {
-    id: "spanish", group: "brand", kind: "project", price: 95, days: 3,
+    id: "spanish", group: "brand", kind: "project", price: 95,
     en: {
       title: "Spanish website adaptation",
       scope: "An English-to-Spanish adaptation of up to 800 words of general business copy, including button labels, a bilingual comparison file and terminology notes.",
@@ -121,7 +124,7 @@ export const services = [
     },
   },
   {
-    id: "product", group: "brand", kind: "project", price: 90, days: 3,
+    id: "product", group: "brand", kind: "project", price: 90,
     en: {
       title: "Product descriptions",
       scope: "Ten edited product descriptions of up to 100 words each, with one concise title and three factual feature bullets per product. Delivered in a spreadsheet.",
@@ -136,7 +139,7 @@ export const services = [
     },
   },
   {
-    id: "guide", group: "brand", kind: "project", price: 110, days: 3,
+    id: "guide", group: "brand", kind: "project", price: 110,
     en: {
       title: "Process guide",
       scope: "One illustrated operating guide of up to five pages, a checklist and a source document your team can update.",
@@ -151,7 +154,7 @@ export const services = [
     },
   },
   {
-    id: "estimate", group: "tools", kind: "project", price: 185, days: 4,
+    id: "estimate", group: "tools", kind: "project", price: 185,
     en: {
       title: "Instant quote calculator",
       scope: "An embeddable calculator with up to five inputs, one pricing model, an itemized result and mobile layout. Includes source files and a set of test calculations.",
@@ -166,7 +169,7 @@ export const services = [
     },
   },
   {
-    id: "dashboard", group: "tools", kind: "project", price: 135, days: 3,
+    id: "dashboard", group: "tools", kind: "project", price: 135,
     en: {
       title: "Sales dashboard",
       scope: "A single Excel or Google Sheets dashboard from one clean table of up to 5,000 rows. Includes three metrics, three charts, a filter and refresh notes.",
@@ -181,7 +184,7 @@ export const services = [
     },
   },
   {
-    id: "clean", group: "tools", kind: "project", price: 75, days: 2,
+    id: "clean", group: "tools", kind: "project", price: 75,
     en: {
       title: "Spreadsheet cleanup",
       scope: "One CSV or XLSX table, up to 5,000 rows and 12 columns. Includes consistent dates and units, exact duplicate handling, a review list and an unchanged source tab or file.",
@@ -196,7 +199,7 @@ export const services = [
     },
   },
   {
-    id: "report", group: "tools", kind: "project", price: 195, days: 5,
+    id: "report", group: "tools", kind: "project", price: 195,
     en: {
       title: "Recurring report script",
       scope: "A Python script that reads up to two consistent CSV exports and writes one formatted spreadsheet report. Includes installation notes, test data and checks.",
@@ -211,7 +214,7 @@ export const services = [
     },
   },
   {
-    id: "planner", group: "tools", kind: "project", price: 95, days: 3,
+    id: "planner", group: "tools", kind: "project", price: 95,
     en: {
       title: "Project tracker",
       scope: "One Excel or Google Sheets tracker with a task table, status dropdowns, overdue flags and a summary view. Includes a clean copy and illustrated example.",
@@ -226,7 +229,7 @@ export const services = [
     },
   },
   {
-    id: "template", group: "tools", kind: "project", price: 80, days: 2,
+    id: "template", group: "tools", kind: "project", price: 80,
     en: {
       title: "Estimate template",
       scope: "One editable spreadsheet estimate with quantities, rates, optional discounts, supplied tax settings and a print-ready client view.",
@@ -241,7 +244,7 @@ export const services = [
     },
   },
   {
-    id: "catalog", group: "tools", kind: "project", price: 125, days: 3,
+    id: "catalog", group: "tools", kind: "project", price: 125,
     en: {
       title: "Shopify catalog cleanup",
       scope: "An import-ready CSV for up to 50 existing SKUs, with normalized product fields, preserved variants, a conflict list and an import checklist.",
@@ -256,7 +259,7 @@ export const services = [
     },
   },
   {
-    id: "figures", group: "tools", kind: "project", price: 105, days: 3,
+    id: "figures", group: "tools", kind: "project", price: 105,
     en: {
       title: "Publication figures",
       scope: "Up to three figures from a prepared data table, with labeled units, captions, editable plotting code, SVG and PNG exports.",
@@ -271,7 +274,7 @@ export const services = [
     },
   },
   {
-    id: "audit", group: "improve", kind: "project", price: 85, days: 2,
+    id: "audit", group: "improve", kind: "project", price: 85,
     en: {
       title: "Website inquiry audit",
       scope: "One public inquiry path reviewed on desktop and mobile. Includes annotated screenshots, a prioritized fix list and two rewritten calls to action.",
@@ -286,7 +289,7 @@ export const services = [
     },
   },
   {
-    id: "search", group: "improve", kind: "project", price: 115, days: 3,
+    id: "search", group: "improve", kind: "project", price: 115,
     en: {
       title: "On-page SEO edit",
       scope: "Page-by-page recommendations for up to five URLs, including titles, descriptions, headings and internal links. Includes a prioritized handoff sheet.",
@@ -367,6 +370,10 @@ export function selectedPlan(item, id) {
 export function publication(item, choice) {
   if (item?.group !== "web") return undefined;
   return ["self", "studio"].includes(choice) ? choice : item.kind === "build" ? "studio" : "self";
+}
+
+export function launchCharge(item, choice) {
+  return item?.kind === "files" && publication(item, choice) === "studio" ? launchFee : 0;
 }
 
 export function offerRoute(item, plan, target = "/services", publish) {

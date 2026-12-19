@@ -1,7 +1,7 @@
 import ArrowUpRight from "../components/ArrowUpRight";
 import { useState } from "react";
 import { usePageChoices } from "../usePageChoice";
-import { categories, getService, normalizeService, priceLabel, publication, selectedPlan, services } from "../serviceCatalog";
+import { categories, getService, launchFee, normalizeService, priceLabel, publication, selectedPlan, services, turnaround, usd } from "../serviceCatalog";
 import HostingChoice from "../components/HostingChoice";
 import OrbitArtwork from "../components/OrbitArtwork";
 import Reveal from "../components/Reveal";
@@ -41,10 +41,11 @@ function Contact() {
     if (item) {
       data.set("service_id", item.id);
       data.set("price", priceLabel(item, language));
+      data.set(item.kind === "monthly" ? "setup_time" : "turnaround", turnaround[language]);
       if (item.group === "web") {
         const studio = publication(item, params.get("publish")) === "studio";
         data.set("publish", studio
-          ? (item.kind === "build" ? (es ? "Publicación incluida" : "Studio launch included") : (es ? "Cotizar publicación" : "Quote launch separately"))
+          ? (item.kind === "build" ? (es ? "Publicación incluida" : "Studio launch included") : (es ? `Publicación · ${usd(launchFee)} pago único` : `Studio launch · ${usd(launchFee)} once`))
           : (es ? "Publicación por el cliente" : "Client will publish"));
         data.set("plan", plan ? describe(plan) : es ? "Alojamiento propio" : "Own hosting");
       }
@@ -152,6 +153,10 @@ function Contact() {
                   <strong>{item[language].title}</strong>
                   <b>{priceLabel(item, language)}</b>
                 </div>
+                <p className="offer-note">
+                  {item.kind === "monthly" ? (es ? "Activación" : "Setup time") : (es ? "Plazo estimado" : "Estimated turnaround")}
+                  {" · "}{turnaround[language]}
+                </p>
                 {item.group === "web" ? (
                   <HostingChoice item={item} plan={plan} onChange={id => update({ plan: id })} />
                 ) : (

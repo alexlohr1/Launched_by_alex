@@ -10,7 +10,7 @@ import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { MemoryRouter } from "react-router";
 import { createServer } from "vite";
-import { services, priceLabel } from "../src/serviceCatalog.js";
+import { services, priceLabel, launchCharge, turnaround } from "../src/serviceCatalog.js";
 import { getOfferUrl, PAGE_PATHS, SITE_URL, getLocalePath, getSeoData, getStructuredData } from "../src/seoConfig.js";
 
 const projectDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -57,12 +57,14 @@ function pricingFeed() {
       title: service[language].title,
       scope: service[language].scope,
       label: priceLabel(service, language),
+      [service.kind === "monthly" ? "setupTime" : "turnaround"]: turnaround[language],
       url: getOfferUrl(service, language),
     });
     offers[service.id] = {
       price: service.price,
       billing: service.kind === "monthly" ? "monthly" : "one-time",
       startingAt: !service.fixed,
+      ...(service.group === "web" ? { optionalLaunchUSD: launchCharge(service, "studio") } : {}),
       en: localized("en"),
       es: localized("es"),
     };
