@@ -1,14 +1,14 @@
 import { usePageChoices } from "../usePageChoice";
 import { useLanguage } from "../LanguageContext";
-import { launchCharge, launchFee, plans, priceLabel, publication, usd } from "../serviceCatalog";
+import { launchCharge, plans, priceLabel, publication, usd } from "../serviceCatalog";
 
 export default function HostingChoice({ item, plan, onChange }) {
   const { language } = useLanguage();
   const es = language === "es";
   const { params, update } = usePageChoices();
   const publish = publication(item, params.get("publish"));
-  const included = item.kind === "build";
-  const fee = launchCharge(item, publish);
+  const launchPrice = launchCharge(item, "studio", plan);
+  const fee = launchCharge(item, publish, plan);
   const totalLabel = [
     es ? "Sitio" : "Build",
     fee > 0 && (es ? "publicación" : "launch"),
@@ -22,9 +22,9 @@ export default function HostingChoice({ item, plan, onChange }) {
         <label htmlFor="publish">{es ? "Publicación" : "Website launch"}</label>
         <select id="publish" name="publish" value={publish} onChange={e => update({ publish: e.target.value })}>
           <option value="self">{es ? "Yo lo publico" : "I’ll publish it"}</option>
-          <option value="studio">{included
+          <option value="studio">{launchPrice === 0
             ? (es ? "Alex publica · Incluido" : "Alex launches · Included")
-            : (es ? `Alex publica · ${usd(launchFee)}` : `Alex launches · ${usd(launchFee)}`)}</option>
+            : (es ? `Alex publica · ${usd(launchPrice)}` : `Alex launches · ${usd(launchPrice)}`)}</option>
         </select>
       </div>
       <div className="care-choice">
@@ -39,12 +39,14 @@ export default function HostingChoice({ item, plan, onChange }) {
       <div aria-live="polite" aria-atomic="true">
         <div className="care-summary" key={publish + (plan?.id || "own")}>
           {plan && <p>{plan[language].scope}</p>}
-          {!plan && publish === "studio" && included && <p>{es
+          {!plan && publish === "studio" && !fee && <p>{es
             ? "Usamos tu alojamiento compatible. Los cambios futuros se cotizan aparte."
             : "We use your compatible hosting. Future edits are quoted separately."}</p>}
-          {fee > 0 && <p className="launch-note">{es
-            ? `Pago único de ${usd(fee)} para publicar el sitio en tu dominio con alojamiento compatible.`
-            : `A one-time ${usd(fee)} fee covers launch on your domain with compatible hosting.`}</p>}
+          {item.kind === "files" && <p className="launch-note">{plan
+            ? (es ? "Tu plan incluye la publicación sin costo adicional."
+              : "Your plan includes launch at no extra charge.")
+            : (es ? `Publicación opcional en tu dominio por ${usd(launchPrice)} en un solo pago o gratis con cualquier plan mensual.`
+              : `Optional launch on your domain is ${usd(launchPrice)} once, or free with any monthly hosting plan.`)}</p>}
           {(plan || fee > 0) && (
             <p className="care-total">
               <strong>{totalLabel} {total}</strong>

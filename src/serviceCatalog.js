@@ -372,7 +372,8 @@ export function publication(item, choice) {
   return ["self", "studio"].includes(choice) ? choice : item.kind === "build" ? "studio" : "self";
 }
 
-export function launchCharge(item, choice) {
+export function launchCharge(item, choice, plan) {
+  if (selectedPlan(item, plan?.id)) return 0;
   return item?.kind === "files" && publication(item, choice) === "studio" ? launchFee : 0;
 }
 

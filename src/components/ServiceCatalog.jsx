@@ -1,7 +1,7 @@
 import ArrowUpRight from "./ArrowUpRight";
 import { Fragment, useRef } from "react";
 import { useLanguage } from "../LanguageContext";
-import { categories, getService, launchFee, offerRoute, priceLabel, publication, selectedPlan, services, turnaround, usd } from "../serviceCatalog";
+import { categories, getService, offerRoute, priceLabel, publication, selectedPlan, services, turnaround, usd } from "../serviceCatalog";
 import { usePageChoices } from "../usePageChoice";
 import { LocalizedLink as Link } from "./LocalizedLink";
 import HostingChoice from "./HostingChoice";
@@ -139,7 +139,7 @@ export default function ServiceCatalog() {
                 <Fragment key={s.id}>
                   {section && <h2 className="offer-subhead">{s.kind === "build"
                     ? (es ? "Publicación incluida" : "Launch included")
-                    : (es ? `Publicación opcional · ${usd(launchFee)}` : `Optional launch · ${usd(launchFee)}`)}</h2>}
+                    : (es ? "Publicación gratis con alojamiento" : "Free launch with hosting")}</h2>}
                   <button id={"offer-" + s.id} type="button" className="offer-row"
                     aria-pressed={s.id === item.id} aria-controls="offer-details" onClick={() => choose(s)}>
                     <span>

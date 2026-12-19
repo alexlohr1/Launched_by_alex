@@ -64,7 +64,10 @@ function pricingFeed() {
       price: service.price,
       billing: service.kind === "monthly" ? "monthly" : "one-time",
       startingAt: !service.fixed,
-      ...(service.group === "web" ? { optionalLaunchUSD: launchCharge(service, "studio") } : {}),
+      ...(service.group === "web" ? {
+        optionalLaunchUSD: launchCharge(service, "studio"),
+        launchIncludedWithMonthlyHosting: true,
+      } : {}),
       en: localized("en"),
       es: localized("es"),
     };

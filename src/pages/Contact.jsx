@@ -1,7 +1,7 @@
 import ArrowUpRight from "../components/ArrowUpRight";
 import { useState } from "react";
 import { usePageChoices } from "../usePageChoice";
-import { categories, getService, launchFee, normalizeService, priceLabel, publication, selectedPlan, services, turnaround, usd } from "../serviceCatalog";
+import { categories, getService, launchCharge, normalizeService, priceLabel, publication, selectedPlan, services, turnaround, usd } from "../serviceCatalog";
 import HostingChoice from "../components/HostingChoice";
 import OrbitArtwork from "../components/OrbitArtwork";
 import Reveal from "../components/Reveal";
@@ -44,8 +44,9 @@ function Contact() {
       data.set(item.kind === "monthly" ? "setup_time" : "turnaround", turnaround[language]);
       if (item.group === "web") {
         const studio = publication(item, params.get("publish")) === "studio";
+        const fee = launchCharge(item, "studio", plan);
         data.set("publish", studio
-          ? (item.kind === "build" ? (es ? "Publicación incluida" : "Studio launch included") : (es ? `Publicación · ${usd(launchFee)} pago único` : `Studio launch · ${usd(launchFee)} once`))
+          ? (fee ? (es ? `Publicación · ${usd(fee)} pago único` : `Studio launch · ${usd(fee)} once`) : (es ? "Publicación incluida" : "Studio launch included"))
           : (es ? "Publicación por el cliente" : "Client will publish"));
         data.set("plan", plan ? describe(plan) : es ? "Alojamiento propio" : "Own hosting");
       }
