@@ -38,7 +38,7 @@ export const services = [
     },
   },
   {
-    id: "page", group: "web", kind: "files", price: 145,
+    id: "page", group: "web", kind: "files", price: 65,
     en: {
       title: "One landing page",
       hook: "One offer, up to five sections",
@@ -154,7 +154,7 @@ export const services = [
     },
   },
   {
-    id: "estimate", group: "tools", kind: "project", price: 185,
+    id: "estimate", group: "tools", kind: "project", price: 75,
     en: {
       title: "Instant quote calculator",
       scope: "An embeddable calculator with up to five inputs, one pricing model, an itemized result and mobile layout. Includes source files and a set of test calculations.",
@@ -169,7 +169,7 @@ export const services = [
     },
   },
   {
-    id: "dashboard", group: "tools", kind: "project", price: 135,
+    id: "dashboard", group: "tools", kind: "project", price: 25,
     en: {
       title: "Sales dashboard",
       scope: "A single Excel or Google Sheets dashboard from one clean table of up to 5,000 rows. Includes three metrics, three charts, a filter and refresh notes.",
@@ -184,7 +184,7 @@ export const services = [
     },
   },
   {
-    id: "clean", group: "tools", kind: "project", price: 75,
+    id: "clean", group: "tools", kind: "project", price: 10,
     en: {
       title: "Spreadsheet cleanup",
       scope: "One CSV or XLSX table, up to 5,000 rows and 12 columns. Includes consistent dates and units, exact duplicate handling, a review list and an unchanged source tab or file.",
