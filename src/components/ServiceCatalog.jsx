@@ -1,21 +1,22 @@
 import ArrowUpRight from "./ArrowUpRight";
 import { Fragment, useRef } from "react";
 import { useLanguage } from "../LanguageContext";
-import { categories, getService, offerRoute, priceLabel, publication, selectedPlan, services, turnaround, usd } from "../serviceCatalog";
+import { categories, getService, offerRoute, priceLabel, publication, selectedExtra, selectedPlan, services, turnaround, usd } from "../serviceCatalog";
 import { usePageChoices } from "../usePageChoice";
 import { LocalizedLink as Link } from "./LocalizedLink";
+import ExtraChoice from "./ExtraChoice";
 import HostingChoice from "./HostingChoice";
 import OfferArt from "./OfferArt";
 import ServiceExamples, { hasExample } from "./ServiceExamples";
 
-function OfferDetails({ item, plan, publish, onPlan, showExample }) {
+function OfferDetails({ item, plan, publish, extra, onPlan, showExample }) {
   const { language } = useLanguage();
   const es = language === "es";
   const { title, scope, need, out } = item[language];
   const isPlan = item.kind === "monthly";
   const isBuild = item.kind === "build";
   const label = isPlan ? (es ? "Plan mensual" : "Monthly plan")
-    : item.id === "launch" ? (es ? "La oferta de tu demo" : "The demo offer")
+    : isBuild ? (es ? "Publicación incluida" : "Launch included")
     : item.kind === "files" ? (es ? "Publicación opcional" : "Optional launch")
     : (es ? "Proyecto individual" : "Individual project");
   const priceType = isPlan ? (es ? "Al mes" : "Each month")
@@ -31,8 +32,9 @@ function OfferDetails({ item, plan, publish, onPlan, showExample }) {
         <OfferArt kind={item.kind} />
       </div>
       <p className="offer-scope">{scope}</p>
-      <div className="offer-price"><span>{priceType}</span><strong>{usd(item.price)}</strong></div>
+      <div className="offer-price"><span>{priceType}</span><strong aria-live="polite">{usd(item.price + (extra?.price || 0))}</strong></div>
       {item.group === "web" && <HostingChoice item={item} plan={plan} onChange={onPlan} />}
+      <ExtraChoice item={item} extra={extra} />
       <div className="offer-time">
         <span>{isPlan ? (es ? "Activación" : "Setup time") : (es ? "Plazo estimado" : "Estimated turnaround")}</span>
         <strong>{turnaround[language]}</strong>
@@ -55,7 +57,7 @@ function OfferDetails({ item, plan, publish, onPlan, showExample }) {
         </details>
       )}
       <div className="offer-actions">
-        <Link className="primary-button" to={offerRoute(item, plan, "/contact", publish)}>
+        <Link className="primary-button" to={offerRoute(item, plan, "/contact", publish, extra)}>
           {es ? "Preparar mi solicitud" : "Start my inquiry"} <ArrowUpRight />
         </Link>
         {hasExample(item.id) && <button type="button" onClick={() => showExample(item.id)}>
@@ -82,6 +84,7 @@ export default function ServiceCatalog() {
   const legacy = anchor === "#hosting" ? "essential" : (anchor.startsWith("#offer-") && anchor !== "#offer-details") ? anchor.slice(7) : "";
   const launch = getService("launch");
   const item = getService(params.get("service")) || getService(legacy) || launch;
+  const extra = selectedExtra(item, params.get("extra"));
   const plan = selectedPlan(item, params.get("plan"));
   const publish = params.has("publish") ? publication(item, params.get("publish")) : undefined;
   const rows = services.filter(s => s.group === item.group);
@@ -90,7 +93,8 @@ export default function ServiceCatalog() {
     const keepPlan = selectedPlan(next, plan?.id);
     const hash = from === "demo" ? "#offer-details"
       : anchor === "#examples" || legacy || (!anchor && sample) ? "#catalog" : anchor;
-    update({ service: next.id, plan: keepPlan?.id, publish: next.group === "web" ? publish : undefined }, hash);
+    update({ service: next.id, extra: selectedExtra(next, extra?.id)?.id, plan: keepPlan?.id,
+      publish: next.group === "web" ? publish : undefined }, hash);
     if (from === "category") return;
     const narrow = window.matchMedia("(max-width: 850px)").matches;
     requestAnimationFrame(() => {
@@ -117,7 +121,7 @@ export default function ServiceCatalog() {
           <p>
             {es ? "¿Ya viste tu demo? " : "Already seen your demo? "}
             <button type="button" onClick={() => choose(launch, "demo")}>
-              {es ? "Ver la oferta de " : "See the "}{usd(launch.price)}{es ? " para publicar tu sitio" : " launch offer"} <ArrowUpRight />
+              {es ? "Ver el sitio a medida por " : "See the "}{usd(launch.price)}{!es && " custom site"} <ArrowUpRight />
             </button>
             <a href="#examples">{es ? "Probar los ejemplos" : "Try the interactive samples"} ↓</a>
           </p>
@@ -154,7 +158,7 @@ export default function ServiceCatalog() {
             })}
           </div>
           <section id="offer-details" className="offer-sheet" tabIndex={-1} ref={sheet} aria-labelledby="offer-title">
-            <OfferDetails key={item.id} item={item} plan={plan} publish={publish} onPlan={id => update({ plan: id })} showExample={showExample} />
+            <OfferDetails key={item.id} item={item} extra={extra} plan={plan} publish={publish} onPlan={id => update({ plan: id })} showExample={showExample} />
             <button type="button" className="offer-back" onClick={() => focusAndScroll(choices.current)}>
               ↑ {es ? "Comparar servicios" : "Compare services"}
             </button>

@@ -1,7 +1,8 @@
 import ArrowUpRight from "../components/ArrowUpRight";
 import { useState } from "react";
 import { usePageChoices } from "../usePageChoice";
-import { categories, getService, launchCharge, normalizeService, priceLabel, publication, selectedPlan, services, turnaround, usd } from "../serviceCatalog";
+import { categories, getService, launchCharge, normalizeService, priceLabel, publication, selectedExtra, selectedPlan, services, turnaround, usd } from "../serviceCatalog";
+import ExtraChoice from "../components/ExtraChoice";
 import HostingChoice from "../components/HostingChoice";
 import OrbitArtwork from "../components/OrbitArtwork";
 import Reveal from "../components/Reveal";
@@ -15,6 +16,7 @@ function Contact() {
   const { params, update } = usePageChoices();
   const selection = normalizeService(params.get("service"));
   const item = getService(selection);
+  const extra = selectedExtra(item, params.get("extra"));
   const plan = selectedPlan(item, params.get("plan"));
   const [sending, setSending] = useState(false);
   const [notice, setNotice] = useState("");
@@ -40,7 +42,12 @@ function Contact() {
     data.set("service", options.get(selection));
     if (item) {
       data.set("service_id", item.id);
-      data.set("price", priceLabel(item, language));
+      data.set("price", priceLabel(item, language, extra));
+      if (extra) {
+        data.set("base_price", priceLabel(item, language));
+        data.set("extra", extra[language] + " · +" + usd(extra.price));
+        data.set("extra_id", extra.id);
+      }
       data.set(item.kind === "monthly" ? "setup_time" : "turnaround", turnaround[language]);
       if (item.group === "web") {
         const studio = publication(item, params.get("publish")) === "studio";
@@ -48,6 +55,8 @@ function Contact() {
         data.set("publish", studio
           ? (fee ? (es ? `Publicación · ${usd(fee)} pago único` : `Studio launch · ${usd(fee)} once`) : (es ? "Publicación incluida" : "Studio launch included"))
           : (es ? "Publicación por el cliente" : "Client will publish"));
+        const initial = item.price + (studio ? fee : 0) + (plan?.price || 0);
+        data.set("initial_total", usd(initial) + (item.fixed ? "" : "+"));
         data.set("plan", plan ? describe(plan) : es ? "Alojamiento propio" : "Own hosting");
       }
     }
@@ -127,7 +136,7 @@ function Contact() {
                   onChange={event => {
                     const service = event.target.value;
                     const next = getService(service);
-                    update({ service, plan: selectedPlan(next, plan?.id)?.id,
+                    update({ service, extra: undefined, plan: selectedPlan(next, plan?.id)?.id,
                       publish: next?.group === "web" ? params.get("publish") : undefined });
                     setNotice("");
                   }}
@@ -152,7 +161,7 @@ function Contact() {
               <div className="inquiry-offer">
                 <div className="inquiry-title">
                   <strong>{item[language].title}</strong>
-                  <b>{priceLabel(item, language)}</b>
+                  <b aria-live="polite">{priceLabel(item, language, extra)}</b>
                 </div>
                 <p className="offer-note">
                   {item.kind === "monthly" ? (es ? "Activación" : "Setup time") : (es ? "Plazo estimado" : "Estimated turnaround")}
@@ -161,7 +170,10 @@ function Contact() {
                 {item.group === "web" ? (
                   <HostingChoice item={item} plan={plan} onChange={id => update({ plan: id })} />
                 ) : (
-                  <p className="offer-note">{item[language].scope}</p>
+                  <>
+                    <p className="offer-note">{item[language].scope}</p>
+                    <ExtraChoice item={item} extra={extra} />
+                  </>
                 )}
               </div>
             )}

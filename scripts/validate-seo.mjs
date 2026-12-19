@@ -1,7 +1,7 @@
 /** Validate production output after npm run build. */
 import fs from "node:fs";
 import path from "node:path";
-import { services, priceLabel } from "../src/serviceCatalog.js";
+import { extras, launchCharge, plans, priceLabel, services, turnaround } from "../src/serviceCatalog.js";
 import { PAGE_PATHS, getLocalePath, getSeoData } from "../src/seoConfig.js";
 
 const feed = JSON.parse(fs.readFileSync("dist/pricing.json", "utf8"));
@@ -39,6 +39,20 @@ for (const page of PAGE_PATHS) {
           !html.includes('id="' + link.hash.slice(1) + '"')) fail("Broken offer link " + copy.url);
         const spec = offer.priceSpecification;
         const monthly = item.kind === "monthly";
+        if (copy[monthly ? "setupTime" : "turnaround"] !== turnaround[language]) {
+          fail("Incorrect turnaround for " + copy.url);
+        }
+        if (item.group === "web" && (rate.optionalLaunchUSD !== launchCharge(item, "studio") ||
+          !rate.launchIncludedWithMonthlyHosting || launchCharge(item, "self") !== 0 ||
+          plans.some(plan => launchCharge(item, "studio", plan) !== 0))) {
+          fail("Incorrect launch terms for " + copy.url);
+        }
+        const extra = extras[item.id];
+        if (rate.optionalExtra?.id !== extra?.id || (extra && (
+          rate.optionalExtra.price !== extra.price || rate.optionalExtra[language] !== extra[language] ||
+          rate.optionalExtra.totalUSD !== item.price + extra.price))) {
+          fail("Inconsistent package option for " + copy.url);
+        }
         if (rate.price !== item.price || rate.startingAt !== !item.fixed ||
           rate.billing !== (monthly ? "monthly" : "one-time") ||
           spec[item.fixed ? "price" : "minPrice"] !== rate.price || (spec.unitCode === "MON") !== monthly ||

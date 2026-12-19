@@ -260,9 +260,13 @@ const translations = {
       chooseBudget: "Choose your budget",
 
       budgetOptions: [
-        "Under $1,000",
-        "$1,000 – $2,500",
-        "$2,500 – $5,000",
+        "Under $50",
+        "$50 – $99",
+        "$100 – $199",
+        "$200 – $499",
+        "$500 – $999",
+        "$1,000 – $2,499",
+        "$2,500 – $4,999",
         "$5,000+",
         "I'm not sure yet",
       ],
@@ -543,9 +547,13 @@ const translations = {
       chooseBudget: "Selecciona tu presupuesto",
 
       budgetOptions: [
-        "Menos de $1,000",
-        "$1,000 – $2,500",
-        "$2,500 – $5,000",
+        "Menos de $50",
+        "$50 – $99",
+        "$100 – $199",
+        "$200 – $499",
+        "$500 – $999",
+        "$1,000 – $2,499",
+        "$2,500 – $4,999",
         "$5,000+",
         "Aún no estoy seguro",
       ],

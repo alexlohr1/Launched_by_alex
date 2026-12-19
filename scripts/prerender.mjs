@@ -10,7 +10,7 @@ import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { MemoryRouter } from "react-router";
 import { createServer } from "vite";
-import { services, priceLabel, launchCharge, turnaround } from "../src/serviceCatalog.js";
+import { services, priceLabel, launchCharge, turnaround, extras } from "../src/serviceCatalog.js";
 import { getOfferUrl, PAGE_PATHS, SITE_URL, getLocalePath, getSeoData, getStructuredData } from "../src/seoConfig.js";
 
 const projectDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -53,6 +53,7 @@ function metadata(pathname) {
 function pricingFeed() {
   const offers = {};
   for (const service of services) {
+    const extra = extras[service.id];
     const localized = language => ({
       title: service[language].title,
       scope: service[language].scope,
@@ -68,6 +69,7 @@ function pricingFeed() {
         optionalLaunchUSD: launchCharge(service, "studio"),
         launchIncludedWithMonthlyHosting: true,
       } : {}),
+      ...(extra ? { optionalExtra: { ...extra, totalUSD: service.price + extra.price } } : {}),
       en: localized("en"),
       es: localized("es"),
     };
