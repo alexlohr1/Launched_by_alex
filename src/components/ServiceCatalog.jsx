@@ -2,16 +2,9 @@ import { LocalizedLink as Link } from "./LocalizedLink";
 import Arrow from "./ArrowUpRight";
 import { useLanguage } from "../LanguageContext";
 import { categories, getService, priceLabel, services, turnaround } from "../serviceCatalog";
-import { usePageChoices } from "../usePageChoice";
 
-export default function ServiceCatalog() {
+export default function ServiceCatalog({ active, params, selected }) {
   const { language, t } = useLanguage();
-  const { params, anchor } = usePageChoices();
-  const selected = getService(
-    anchor.startsWith("#offer-") && anchor !== "#offer-details"
-      ? anchor.slice(7)
-      : params.get("service"),
-  );
   const notes = {
     web: t(
       "One-time pricing includes design, development, mobile testing and launch. Domain and third-party fees are separate.",
@@ -37,10 +30,15 @@ export default function ServiceCatalog() {
   return (
     <div className="groups">
       {categories.map((group, idx) => (
-        <section key={group.id} id={group.id}>
+        <section
+          key={group.id}
+          id={group.id}
+          hidden={group.id !== active}
+          aria-labelledby={"category-" + group.id}
+        >
           <div className="group-title">
             <small>0{idx + 1}</small>
-            <h2>{group[language]}</h2>
+            <h2 id={"category-" + group.id}>{group[language]}</h2>
           </div>
           <p>{notes[group.id]}</p>
           {services

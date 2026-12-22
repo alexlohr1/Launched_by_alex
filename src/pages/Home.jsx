@@ -1,3 +1,4 @@
+import LaunchMark from "../components/LaunchMark";
 import { LocalizedLink as Link } from "../components/LocalizedLink";
 import { useLanguage } from "../LanguageContext";
 import { WorkShelf } from "../components/Portfolio";
@@ -10,40 +11,7 @@ function Hero() {
   const { t } = useLanguage();
   return (
     <section className="hero">
-      <div className="horizon" aria-hidden="true">
-        <picture>
-          <source media="(max-width:740px)" srcSet="/studio/orbit-small.webp" />
-          <img
-            className="earth"
-            alt=""
-            src="/studio/orbit.webp"
-            fetchPriority="high"
-            width="1672"
-            height="941"
-          />
-        </picture>
-        <svg preserveAspectRatio="none" viewBox="0 0 1000 700" fill="none" className="flight">
-          <path id="arc" d="M20 675 Q362 163 1000 95" stroke="url(#trail)" strokeWidth=".9" />
-          <path
-            d="M55 720 Q412 192 1030 129"
-            stroke="#ffdac9"
-            opacity=".45"
-            strokeDasharray="1 8"
-            strokeWidth="1.4"
-          />
-          <defs>
-            <linearGradient id="trail">
-              <stop stopColor="white" stopOpacity="0" />
-              <stop offset=".66" stopColor="white" stopOpacity=".63" />
-              <stop offset="1" stopColor="#ff6421" stopOpacity=".2" />
-            </linearGradient>
-          </defs>
-          <circle cx="699.5" cy="156.75" r="3" fill="white" className="beacon" />
-        </svg>
-        <div className="orbital">
-          <img src="/studio/mark.webp" width="28" height="41" alt="" />
-        </div>
-      </div>
+      <LaunchMark />
       <div className="wrap hero-in">
         <Eyebrow>
           {t("Independent digital studio", "Estudio digital independiente")} <b>/</b> Miami, FL

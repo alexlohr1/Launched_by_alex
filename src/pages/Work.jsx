@@ -2,12 +2,14 @@ import { useParams } from "react-router";
 import { LocalizedLink as Link } from "../components/LocalizedLink";
 import { useLanguage } from "../LanguageContext";
 import { projects } from "../projects";
+import { useRotation, RotationToggle } from "../components/Rotation";
 import { Screens, ProjectBrowser, ProjectType } from "../components/Portfolio";
 import { Intro, EstimateLink } from "../components/Studio";
 import Arrow from "../components/ArrowUpRight";
 
 export default function Work() {
   const { t, language } = useLanguage();
+  const rotation = useRotation();
   return (
     <>
       <Intro
@@ -22,22 +24,28 @@ export default function Work() {
           )}
         </p>
       </Intro>
-      <div className="wrap projects">
-        {projects.map((p, i) => (
-          <Link to={"/work/" + p.slug} key={p.slug} className="project">
-            <Screens project={p} priority={i === 0} />
-            <div className="rowhead">
-              <div>
-                <ProjectType project={p} />
-                <h2>{p.title}</h2>
-                <p>{p[language][1]}</p>
+      <div className="wrap gallery" {...rotation.bind}>
+        <div className="gallery-tools">
+          <span>{t("Project previews", "Vistas previas")}</span>
+          <RotationToggle rotation={rotation} />
+        </div>
+        <div className="projects">
+          {projects.map((p, i) => (
+            <Link to={"/work/" + p.slug} key={p.slug} className="project" data-hold="">
+              <Screens project={p} priority={i === 0} />
+              <div className="rowhead">
+                <div>
+                  <ProjectType project={p} />
+                  <h2>{p.title}</h2>
+                  <p>{p[language][1]}</p>
+                </div>
+                <span className="ring">
+                  <Arrow />
+                </span>
               </div>
-              <span className="ring">
-                <Arrow />
-              </span>
-            </div>
-          </Link>
-        ))}
+            </Link>
+          ))}
+        </div>
       </div>
     </>
   );
