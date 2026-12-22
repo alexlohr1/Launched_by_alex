@@ -1,34 +1,50 @@
-import OrbitArtwork from "../components/OrbitArtwork";
 import { LocalizedLink as Link } from "../components/LocalizedLink";
 import { useLanguage } from "../LanguageContext";
-import SEO from "../components/SEO";
+import { Eyebrow } from "../components/Studio";
+import Arrow from "../components/ArrowUpRight";
 
-function About() {
-  const { t, language } = useLanguage();
-  const about = t.about;
-  const es = language === "es";
+export default function About() {
+  const { t } = useLanguage();
   return (
-    <main>
-      <SEO path="/team" />
-      <section className="founder">
-        <div className="founder-copy">
-          <p className="section-label">{about.label}</p>
-          <h1>{about.title1}<br /><span>ALEX.</span></h1>
-          <p className="founder-intro">{about.description}</p>
-          <p>{about.approach}</p>
-          <div className="founder-links">
-            <Link to="/contact" className="primary-button">{t.nav.start} ↗︎</Link>
-            <Link to="/work" className="outline-button">{es ? "Ver proyectos" : "View my work"}</Link>
-          </div>
+    <section className="wrap founder">
+      <div>
+        <Eyebrow>{t("Founder, designer & developer", "Fundador, diseñador y desarrollador")}</Eyebrow>
+        <h1>
+          {t("I’m", "Soy")} <span>Alex.</span>
+        </h1>
+        <p className="lead">
+          {t(
+            "I build websites in Miami for people who want to work directly with the person designing and writing the code.",
+            "Desde Miami, creo sitios web para negocios que quieren trabajar directamente con quien diseña y programa su sitio.",
+          )}
+        </p>
+        <p>
+          {t(
+            "I studied physics and mathematics at Florida International University. Now, as a physics PhD student researching astrophysics, I write programs to make sense of complex data. That same habit of asking how things work shapes my design process.",
+            "Estudié física y matemáticas en Florida International University. Ahora, como estudiante de doctorado en física, investigo en astrofísica y escribo programas para interpretar datos complejos. Esa curiosidad también guía mi manera de diseñar.",
+          )}
+        </p>
+        <p>
+          {t(
+            "I start by asking what happens after someone lands on your site. A patient needs to request an appointment. A customer needs to reorder supplies. Your team needs the details in the right place. I design the page and build the tools behind it.",
+            "Primero pregunto qué necesita hacer quien llega a tu sitio. Un paciente quiere pedir una cita. Un cliente necesita reponer insumos. Tu equipo quiere recibir los datos donde corresponda. Diseño la página y desarrollo las herramientas que la hacen funcionar.",
+          )}
+        </p>
+        <div className="actions">
+          <Link className="btn" to="/contact">
+            {t("Talk to me", "Hablemos")} <Arrow />
+          </Link>
+          <Link to="/work" className="textlink">
+            {t("See my work", "Ver mi trabajo")} <Arrow />
+          </Link>
         </div>
-        <figure className="founder-photo">
-          <OrbitArtwork variant="team" />
-          <img src="/Alex.jpg" width="1121" height="1495" alt={about.portrait} fetchPriority="high" />
-          <figcaption>{about.role}</figcaption>
-        </figure>
-      </section>
-    </main>
+      </div>
+      <figure>
+        <img src="/studio/alex.webp" width="900" height="1200" alt="Alexander Lohr" />
+        <figcaption>
+          Alexander Lohr <span>Miami, Florida</span>
+        </figcaption>
+      </figure>
+    </section>
   );
 }
-
-export default About;

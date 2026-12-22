@@ -1,6 +1,6 @@
 /**
  * Static route generation after Vite bundles the client.
- * All 12 language+page URLs become complete crawlable HTML, not empty React shells.
+ * All language+page URLs become complete crawlable HTML, not empty React shells.
  * Uses existing Vite/React dependencies; no SEO subscription or extra platform required.
  */
 import fs from "node:fs/promises";
@@ -10,12 +10,24 @@ import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { MemoryRouter } from "react-router";
 import { createServer } from "vite";
-import { services, priceLabel, launchCharge, turnaround, extras } from "../src/serviceCatalog.js";
-import { getOfferUrl, PAGE_PATHS, SITE_URL, getLocalePath, getSeoData, getStructuredData } from "../src/seoConfig.js";
+import { services, priceLabel, turnaround } from "../src/serviceCatalog.js";
+import {
+  getOfferUrl,
+  PAGE_PATHS,
+  SITE_URL,
+  getLocalePath,
+  getSeoData,
+  getStructuredData,
+} from "../src/seoConfig.js";
 
 const projectDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const distDir = path.join(projectDir, "dist");
-const esc = (value) => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const esc = (value) =>
+  String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 
 function metadata(pathname) {
   const seo = getSeoData(pathname);
@@ -53,28 +65,25 @@ function metadata(pathname) {
 function pricingFeed() {
   const offers = {};
   for (const service of services) {
-    const extra = extras[service.id];
-    const localized = language => ({
+    const localized = (language) => ({
       title: service[language].title,
       scope: service[language].scope,
       label: priceLabel(service, language),
-      [service.kind === "monthly" ? "setupTime" : "turnaround"]: turnaround[language],
+      [service.kind === "monthly" ? "setupTime" : "turnaround"]: turnaround(service, language),
       url: getOfferUrl(service, language),
     });
     offers[service.id] = {
       price: service.price,
       billing: service.kind === "monthly" ? "monthly" : "one-time",
       startingAt: !service.fixed,
-      ...(service.group === "web" ? {
-        optionalLaunchUSD: launchCharge(service, "studio"),
-        launchIncludedWithMonthlyHosting: true,
-      } : {}),
-      ...(extra ? { optionalExtra: { ...extra, totalUSD: service.price + extra.price } } : {}),
+      ...(service.group === "web"
+        ? { optionalLaunchUSD: 0, launchIncludedWithMonthlyHosting: true }
+        : {}),
       en: localized("en"),
       es: localized("es"),
     };
   }
-  return JSON.stringify({ currency: "USD", offers }, null, 2) + "\n";
+  return JSON.stringify({ currency: "USD", channel: "direct", offers }, null, 2) + "\n";
 }
 
 function sitemapXml() {
@@ -83,7 +92,9 @@ function sitemapXml() {
     const english = `${SITE_URL}${getLocalePath(page, "en")}`;
     const spanish = `${SITE_URL}${getLocalePath(page, "es")}`;
     for (const url of [english, spanish]) {
-      entries.push(`  <url>\n    <loc>${url}</loc>\n    <xhtml:link rel="alternate" hreflang="en" href="${english}"/>\n    <xhtml:link rel="alternate" hreflang="es" href="${spanish}"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="${english}"/>\n  </url>`);
+      entries.push(
+        `  <url>\n    <loc>${url}</loc>\n    <xhtml:link rel="alternate" hreflang="en" href="${english}"/>\n    <xhtml:link rel="alternate" hreflang="es" href="${spanish}"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="${english}"/>\n  </url>`,
+      );
     }
   }
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries.join("\n")}\n</urlset>\n`;
@@ -91,20 +102,36 @@ function sitemapXml() {
 
 async function main() {
   const output = await fs.readFile(path.join(distDir, "index.html"), "utf8");
-  const server = await createServer({ configFile: path.join(projectDir, "vite.config.js"), root: projectDir, server: { middlewareMode: true }, appType: "custom", logLevel: "error" });
+  const server = await createServer({
+    configFile: path.join(projectDir, "vite.config.js"),
+    root: projectDir,
+    server: { middlewareMode: true },
+    appType: "custom",
+    logLevel: "error",
+  });
   try {
     const { default: App } = await server.ssrLoadModule("/src/App.jsx");
     const { LanguageProvider } = await server.ssrLoadModule("/src/LanguageContext.jsx");
     for (const page of PAGE_PATHS) {
       for (const lang of ["en", "es"]) {
         const pathname = getLocalePath(page, lang);
-        const markup = renderToString(createElement(MemoryRouter, { initialEntries: [pathname] }, createElement(LanguageProvider, null, createElement(App))));
+        const markup = renderToString(
+          createElement(
+            MemoryRouter,
+            { initialEntries: [pathname] },
+            createElement(LanguageProvider, null, createElement(App)),
+          ),
+        );
         const html = output
           .replace(/<html lang="en">/, `<html lang="${lang}">`)
           .replace(/<!-- SEO_META:.*?-->/s, "")
           .replace(/<title>.*?<\/title>/s, metadata(pathname))
           .replace('<div id="root"></div>', `<div id="root">${markup}</div>`);
-        if (!html.includes('id="root">') || !html.includes(`rel="canonical" href="${SITE_URL}${pathname}"`)) throw new Error(`Could not prerender ${pathname}`);
+        if (
+          !html.includes('id="root">') ||
+          !html.includes(`rel="canonical" href="${SITE_URL}${pathname}"`)
+        )
+          throw new Error(`Could not prerender ${pathname}`);
         const destination = pathname === "/" ? "index.html" : `${pathname.slice(1)}.html`;
         const location = path.join(distDir, destination);
         await fs.mkdir(path.dirname(location), { recursive: true });

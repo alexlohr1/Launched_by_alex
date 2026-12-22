@@ -3,7 +3,6 @@ import { createRoot, hydrateRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router";
 import App from "./App.jsx";
 import { LanguageProvider } from "./LanguageContext.jsx";
-import "./index.css";
 
 const root = document.getElementById("root");
 const app = (

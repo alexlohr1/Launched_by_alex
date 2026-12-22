@@ -1,107 +1,65 @@
-import { useEffect, useRef } from "react";
-import OrbitArtwork from "../components/OrbitArtwork";
-import { LocalizedLink as Link } from "../components/LocalizedLink";
-import Reveal from "../components/Reveal";
-import ProcessStageVisual from "../components/ProcessStageVisual";
 import { useLanguage } from "../LanguageContext";
-import SEO from "../components/SEO";
+import { Intro, FAQ, EstimateLink } from "../components/Studio";
+import WebsiteBuildShowcase from "../components/WebsiteBuildShowcase";
 
-const story = {
-  en: {
-    small: "THE FLIGHT PLAN",
-    headline: "SIX STAGES. ONE",
-    emphasis: "CLEAR DIRECTION.",
-    introduction: "Every great launch starts with a question. Here's how we take it from the first conversation to the final click.",
-    phases: ["LISTEN & LEARN", "FIND THE WAY", "MAKE IT REAL", "BRING IT TO LIFE", "FINE-TUNE", "LIFT OFF"],
-    status: "STAGE",
-    next: "NEXT STAGE",
-    last: "READY FOR LIFTOFF",
-  },
-  es: {
-    small: "PLAN DE VUELO",
-    headline: "SEIS ETAPAS. UNA",
-    emphasis: "DIRECCIÓN CLARA.",
-    introduction: "Todo gran lanzamiento comienza con una pregunta. Así llevamos tu idea desde la primera conversación hasta el último detalle.",
-    phases: ["ESCUCHAR Y ENTENDER", "TRAZAR EL RUMBO", "DARLE FORMA", "HACERLO REALIDAD", "AFINAR DETALLES", "DESPEGAR"],
-    status: "ETAPA",
-    next: "SIGUIENTE ETAPA",
-    last: "LISTO PARA DESPEGAR",
-  },
-};
-
-function Process() {
-  const { t, language } = useLanguage();
-  const process = t.process;
-  const copy = story[language] || story.en;
-  const journeyRef = useRef(null);
-
-  useEffect(() => {
-    const journey = journeyRef.current;
-    const line = journey?.querySelector(".process-journey__path");
-    if (!journey || !line) return undefined;
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const rect = line.getBoundingClientRect();
-      const progress = Math.max(0, Math.min(1, (window.innerHeight * 0.55 - rect.top) / Math.max(1, rect.height)));
-      journey.style.setProperty("--journey-progress", progress.toFixed(4));
-    };
-    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
-    schedule();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule, { passive: true });
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-    };
-  }, []);
-
+export default function Process() {
+  const { t } = useLanguage();
+  const stages = [
+    [
+      t("Define the brief", "Definimos el proyecto"),
+      t(
+        "Tell me who the site is for and what you want people to do. I’ll confirm the pages, integrations, revision scope, price and timing with you.",
+        "Cuéntame para quién es el sitio y qué quieres que hagan tus visitantes. Confirmamos las páginas, integraciones, revisiones, precio y plazos.",
+      ),
+    ],
+    [
+      t("See a working preview", "Explora la vista previa"),
+      t(
+        "I design and build the first version. Once I have the agreed content and access, expect a preview in 1–5 business days, depending on scope.",
+        "Diseño y desarrollo la primera versión. Una vez que tenga el contenido y los accesos acordados, podrás verla en 1–5 días hábiles según el alcance.",
+      ),
+    ],
+    [
+      t("Review on real screens", "Revisamos cada pantalla"),
+      t(
+        "Explore the site on your phone and computer. Send your feedback directly to me. I refine the layout and check mobile navigation, links, forms and search metadata.",
+        "Prueba el sitio en tu teléfono y computadora. Envíame tus comentarios directamente. Ajusto el diseño y reviso navegación móvil, enlaces, formularios y metadatos.",
+      ),
+    ],
+    [
+      t("Approve and launch", "Aprobamos y publicamos"),
+      t(
+        "You give the final approval. I connect your domain, publish the site and hand over access. You can manage it yourself or choose ongoing hosting and care.",
+        "Tú das la aprobación final. Conecto el dominio, publico el sitio y te entrego los accesos. Puedes administrarlo o elegir un plan de alojamiento y soporte.",
+      ),
+    ],
+  ];
   return (
-    <main>
-      <SEO path="/process" />
-      <section className="page-hero page-hero--illustrated process-hero">
-        <p className="section-label">{process.label}</p>
-        <h1>{process.title1}<br /><span>{process.title2}</span></h1>
-        <p>{process.description}</p>
-        <OrbitArtwork variant="process" />
-      </section>
-
-      <section ref={journeyRef} className="process-journey" aria-labelledby="process-journey-title">
-        <header className="process-journey__intro content-section">
-          <div><p className="section-label">{copy.small}</p><h2 id="process-journey-title">{copy.headline}<br/><span>{copy.emphasis}</span></h2></div>
-          <p>{copy.introduction}</p>
-        </header>
-        <div className="process-journey__path" aria-hidden="true" />
-        <div className="process-journey__stages">
-          {process.steps.map(([number, title, description], index) => (
-            <Reveal className={`process-chapter process-chapter--${index % 2 ? "reverse" : "forward"}`} key={number}>
-              <div className="process-chapter__marker" aria-hidden="true"><span>{number}</span></div>
-              <div className="process-chapter__card">
-                <div className="process-chapter__content">
-                  <div className="process-chapter__eyebrow"><span>{copy.status} {number} / 06</span><span className="process-chapter__line"/></div>
-                  <div className="process-chapter__phase">{copy.phases[index]}</div>
-                  <h3>{title}</h3>
-                  <p>{description}</p>
-                  <div className="process-chapter__next"><span>{index === 5 ? copy.last : copy.next}</span><span>↘</span></div>
-                </div>
-                <ProcessStageVisual index={index} />
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      <section className="countdown">
-        <Reveal>
-          <p>{process.final}</p>
-          <div className="countdown-numbers"><span>3</span><span>2</span><span>1</span></div>
-          <h2>{process.launch}</h2>
-          <Link to="/contact" className="primary-button">{process.start}</Link>
-        </Reveal>
-      </section>
-    </main>
+    <>
+      <Intro
+        label={t("The process", "El proceso")}
+        heading={t("From idea", "De la idea")}
+        accent={t("to launch.", "al lanzamiento.")}
+      >
+        <p>
+          {t(
+            "One person to talk to. A working site to review. You decide when it goes live.",
+            "Habla conmigo directamente. Revisa el sitio en funcionamiento. Tú decides cuándo se publica.",
+          )}
+        </p>
+        <EstimateLink />
+      </Intro>
+      <ol className="wrap process">
+        {stages.map(([title, body], i) => (
+          <li key={i}>
+            <span>0{i + 1}</span>
+            <h2>{title}</h2>
+            <p>{body}</p>
+          </li>
+        ))}
+      </ol>
+      <WebsiteBuildShowcase process />
+      <FAQ />
+    </>
   );
 }
-
-export default Process;

@@ -1,61 +1,48 @@
-import { LocalizedLink as Link } from "./LocalizedLink";
+import { useLocation } from "react-router";
 import { useLanguage } from "../LanguageContext";
+import { LocalizedLink as Link } from "./LocalizedLink";
+import { Brand, navLinks } from "./Navbar";
+import Arrow from "./ArrowUpRight";
 
-const closing = {
-  en: {
-    explore: "EXPLORE",
-    connect: "STAY IN ORBIT",
-    connectText: "The next great project could be yours.",
-    contact: "CONTACT US",
-  },
-  es: {
-    explore: "EXPLORAR",
-    connect: "SIGAMOS EN CONTACTO",
-    connectText: "Tu proyecto podría ser el próximo en despegar.",
-    contact: "CONTÁCTANOS",
-  },
-};
-
-function Footer() {
-  const { t, language } = useLanguage();
-  const c = closing[language] || closing.en;
-
+export default function Footer() {
+  const { t } = useLanguage();
+  const { pathname } = useLocation();
+  const simple = /\/(contact|estimate)\/?$/.test(pathname);
   return (
-    <footer className="footer footer--v3">
-
-      <div className="footer__bottom">
-        <div className="footer-main">
-          <div className="footer-brand-section">
-            <Link to="/" className="footer-brand" aria-label={language === "es" ? "Launched by Alex — Inicio" : "Launched by Alex — Home"}>
-              <img src="/Logo_Full.png" alt="Launched by Alex" className="footer-logo" loading="lazy" />
-            </Link>
-            <p className="footer-tagline">{t.footer.tagline}</p>
-          </div>
-
-          <nav className="footer__navigation" aria-label={language === "es" ? "Navegación del pie de página" : "Footer navigation"}>
-            <p className="footer__nav-label">{c.explore}</p>
-            <div className="footer-links">
-              <Link to="/">{t.nav.home}</Link>
-              <Link to="/work">{t.nav.work}</Link>
-              <Link to="/services">{t.nav.services}</Link>
-              <Link to="/process">{t.nav.process}</Link>
-              <Link to="/team">{t.nav.about}</Link>
-              <Link to="/contact">{t.nav.contact}</Link>
-            </div>
-          </nav>
-
-          <div className="footer__last">
-            <p className="footer__nav-label">{c.connect}</p>
-            <p>{c.connectText}</p>
-            <Link to="/contact" className="footer__contact-link">
-              {c.contact} <span aria-hidden="true">↗</span>
-            </Link>
-          </div>
+    <footer>
+      {!simple && (
+        <div className="wrap closeout">
+          <h2>
+            {t("Ready to", "¿Listo para")} <span>{t("launch?", "despegar?")}</span>
+          </h2>
+          <Link to="/contact" className="btn">
+            {t("Start a project", "Iniciar proyecto")} <Arrow />
+          </Link>
         </div>
-        <p className="footer-copyright">© {new Date().getFullYear()} Launched by Alex. {t.footer.copyright}</p>
+      )}
+      <div className="wrap signature">
+        <div>
+          <Brand />
+          <p>Miami, Florida &nbsp; / &nbsp; EN + ES</p>
+        </div>
+        <nav aria-label={t("Footer", "Pie de página")}>
+          {[...navLinks, ["/estimate", "Estimate", "Cotizar"], ["/contact", "Contact", "Contacto"]].map(
+            ([url, en, es]) => (
+              <Link to={url} key={url}>
+                {t(en, es)}
+              </Link>
+            ),
+          )}
+        </nav>
+        <div className="connect">
+          <a href="mailto:info@launchedbyalex.com">info@launchedbyalex.com</a>
+          <a href="tel:+17862165254">+1 786 216 5254</a>
+        </div>
+      </div>
+      <div className="wrap legal">
+        <span>© {new Date().getFullYear()} Launched by Alex</span>
+        <a href="#main">{t("Back to top", "Volver arriba")} ↑</a>
       </div>
     </footer>
   );
 }
-
-export default Footer;

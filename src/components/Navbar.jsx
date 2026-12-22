@@ -1,142 +1,98 @@
-import { useEffect, useState } from "react";
+import { useState, useEffect, useRef } from "react";
+import { useLocation } from "react-router";
 import { LocalizedLink as Link, LocalizedNavLink as NavLink } from "./LocalizedLink";
 import { useLanguage } from "../LanguageContext";
+import Arrow from "./ArrowUpRight";
 
-function Navbar() {
-  const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  const {
-    language,
-    setLanguage,
-    t,
-  } = useLanguage();
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 30);
-    };
-
-    handleScroll();
-
-    window.addEventListener("scroll", handleScroll);
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
-
-  const closeMenu = () => setOpen(false);
-
+export const navLinks = [
+  ["/work", "Work", "Proyectos"],
+  ["/services", "Services", "Servicios"],
+  ["/process", "Process", "Proceso"],
+  ["/team", "Alex", "Alex"],
+];
+export function Brand() {
   return (
-    <header
-      className={`navbar ${scrolled ? "scrolled" : ""}`}
-    >
-      {/* LOGO */}
-      <Link
-        to="/"
-        className="nav-logo"
-        onClick={closeMenu}
-        aria-label={language === "es" ? "Launched by Alex — Inicio" : "Launched by Alex — Home"}
-      >
-        <span className="nav-logo-frame">
-          <img
-            src="/Logo_Full.png"
-            alt="Launched by Alex"
-          />
-        </span>
-      </Link>
-
-      {/* MOBILE MENU */}
-      <button
-        type="button"
-        className={`menu-button ${open ? "active" : ""}`}
-        onClick={() => setOpen(!open)}
-        aria-label={open ? (language === "es" ? "Cerrar menú" : "Close menu") : (language === "es" ? "Abrir menú" : "Open menu")}
-        aria-expanded={open}
-      >
-        <span />
-        <span />
-      </button>
-
-      {/* LINKS */}
-      <nav
-        className={`nav-links ${open ? "open" : ""}`}
-      >
-        <NavLink
-          to="/"
-          onClick={closeMenu}
+    <Link to="/" className="brand">
+      <img src="/studio/wordmark.webp" width="630" height="175" alt="Launched by Alex" />
+    </Link>
+  );
+}
+export default function Navbar() {
+  const { t, es, setLanguage } = useLanguage();
+  const [open, setOpen] = useState(false);
+  const { pathname, search } = useLocation();
+  const toggle = useRef(null);
+  const header = useRef(null);
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname, search]);
+  useEffect(() => {
+    if (!open) return;
+    function escape(e) {
+      if (e.key === "Escape") {
+        setOpen(false);
+        toggle.current?.focus();
+      }
+    }
+    function outside(e) {
+      if (!header.current?.contains(e.target)) setOpen(false);
+    }
+    document.addEventListener("keydown", escape);
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    return () => {
+      document.removeEventListener("keydown", escape);
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+    };
+  }, [open]);
+  return (
+    <header className="top" ref={header} data-open={open}>
+      <div className="wrap topbar">
+        <Brand />
+        <nav
+          id="navigation"
+          aria-label={t("Main navigation", "Navegación principal")}
+          onClick={() => setOpen(false)}
         >
-          {t.nav.home}
-        </NavLink>
-
-        <NavLink
-          to="/work"
-          onClick={closeMenu}
-        >
-          {t.nav.work}
-        </NavLink>
-
-        <NavLink
-          to="/services"
-          onClick={closeMenu}
-        >
-          {t.nav.services}
-        </NavLink>
-
-        <NavLink
-          to="/process"
-          onClick={closeMenu}
-        >
-          {t.nav.process}
-        </NavLink>
-
-        <NavLink
-          to="/team"
-          onClick={closeMenu}
-        >
-          {t.nav.about}
-        </NavLink>
-
-        {/* LANGUAGE */}
-        <div className="language-switcher">
+          {navLinks.map(([to, en, spanish]) => (
+            <NavLink key={to} to={to}>
+              {t(en, spanish)}
+            </NavLink>
+          ))}
+          <Link to="/estimate" className="compact">
+            {t("Estimate a project", "Cotizar un proyecto")} <Arrow />
+          </Link>
+          <Link to="/contact" className="compact">
+            {t("Contact Alex", "Contactar a Alex")} <Arrow />
+          </Link>
+        </nav>
+        <div className="bar-actions">
           <button
-            type="button"
-            className={`language ${
-              language === "en" ? "active" : ""
-            }`}
-            onClick={() => { setLanguage("en"); closeMenu(); }}
-            aria-label="Switch site to English"
-            aria-current={language === "en" ? "true" : undefined}
+            className="language"
+            aria-label={t("Cambiar a español", "Switch to English")}
+            onClick={() => setLanguage(es ? "en" : "es")}
           >
-            EN
+            <span className={es ? "" : "on"}>EN</span>
+            <i>/</i>
+            <span className={es ? "on" : ""}>ES</span>
           </button>
-
-          <span>/</span>
-
+          <Link to="/contact" className="btn small">
+            {t("Start a project", "Iniciar proyecto")} <Arrow />
+          </Link>
           <button
-            type="button"
-            className={`language ${
-              language === "es" ? "active" : ""
-            }`}
-            onClick={() => { setLanguage("es"); closeMenu(); }}
-            aria-label="Cambiar sitio a español"
-            aria-current={language === "es" ? "true" : undefined}
+            className="toggle compact"
+            ref={toggle}
+            aria-expanded={open}
+            aria-controls="navigation"
+            aria-label={open ? t("Close menu", "Cerrar menú") : t("Open menu", "Abrir menú")}
+            onClick={() => setOpen(!open)}
           >
-            ES
+            <i />
+            <i />
           </button>
         </div>
-
-        <Link
-          to="/contact"
-          className="nav-button"
-          onClick={closeMenu}
-        >
-          {t.nav.start}
-        </Link>
-      </nav>
+      </div>
     </header>
   );
 }
-
-export default Navbar;

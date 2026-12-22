@@ -1,106 +1,143 @@
-import { useEffect, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useLanguage } from "../LanguageContext";
+import { Eyebrow } from "./Studio";
+import { LocalizedLink as Link } from "./LocalizedLink";
+import Arrow from "./ArrowUpRight";
 
-const copy = {
-  en: {
-    eyebrow: "FROM CONCEPT TO LIVE WEBSITE",
-    title1: "WATCH AN IDEA",
-    title2: "TAKE SHAPE.",
-    body: "Thoughtful structure, visual identity, and working interfaces—built together, layer by layer.",
-    planning: "01 / STRUCTURE",
-    design: "02 / DESIGN",
-    development: "03 / BUILD",
-    launch: "04 / LAUNCH",
-    preview: "LIVE DESIGN PREVIEW",
-    demo: "YOUR BRAND",
-    hero: "Made to make an impression.",
-    sub: "A digital presence designed around your vision.",
-    cta: "Explore More",
-    ready: "READY TO LAUNCH",
-    aria: "An animated example website takes shape from a wireframe into a polished desktop and mobile web design.",
-  },
-  es: {
-    eyebrow: "DE LA IDEA AL SITIO WEB",
-    title1: "MIRA CÓMO UNA IDEA",
-    title2: "TOMA FORMA.",
-    body: "Estructura, identidad visual e interfaces funcionales: todo se construye paso a paso.",
-    planning: "01 / ESTRUCTURA",
-    design: "02 / DISEÑO",
-    development: "03 / DESARROLLO",
-    launch: "04 / LANZAMIENTO",
-    preview: "VISTA PREVIA DEL DISEÑO",
-    demo: "TU MARCA",
-    hero: "Diseñado para destacar.",
-    sub: "Una presencia digital creada para tu visión.",
-    cta: "Explorar Más",
-    ready: "LISTO PARA LANZAR",
-    aria: "Una animación muestra cómo un sitio web pasa de un esquema a un diseño pulido para computadora y móvil.",
-  },
-};
-
-export default function WebsiteBuildShowcase() {
-  const { language } = useLanguage();
-  const c = copy[language];
-  const sectionRef = useRef(null);
-
+// Build the same real project from a layout sketch to the responsive result.
+export default function WebsiteBuildShowcase({ process = false }) {
+  const { t } = useLanguage();
+  const area = useRef(null);
+  const [sample, setSample] = useState(process ? "zara" : "supply");
+  const project = sample === "zara" ? "Zara Ikrom" : "Florida Dental Supply";
+  const [step, setStep] = useState(0);
+  const [run, setRun] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const steps = [
+    [
+      t("Structure", "Estructura"),
+      t(
+        "Start with the one action a visitor should take. Give it a clear place on the page.",
+        "Elige la acción principal del visitante y dale un lugar claro en la página.",
+      ),
+    ],
+    [
+      t("Identity", "Identidad"),
+      t(
+        "Choose photography, color and typography that feel like the business behind the site.",
+        "Elige imágenes, colores y tipografía que reflejen la personalidad del negocio.",
+      ),
+    ],
+    [
+      t("Responsive build", "Diseño adaptable"),
+      t(
+        "Recompose the layout for a phone so the message and the next step stay in reach.",
+        "Adapta la composición al teléfono para mantener el mensaje y la acción al alcance de la mano.",
+      ),
+    ],
+  ];
   useEffect(() => {
-    const element = sectionRef.current;
-    if (!element) return;
-    if (!("IntersectionObserver" in window)) {
-      element.classList.add("is-playing");
+    if (!window.IntersectionObserver || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setStep(2);
       return;
     }
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        element.classList.add("is-playing");
-        observer.disconnect();
-      }
-    }, { threshold: 0.13 });
-    observer.observe(element);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setPlaying(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.24 },
+    );
+    observer.observe(area.current);
     return () => observer.disconnect();
   }, []);
-
+  useEffect(() => {
+    if (!playing) return;
+    const timer = setTimeout(
+      () => {
+        if (step === 2) setPlaying(false);
+        else setStep(step + 1);
+      },
+      step === 2 ? 50 : 1750,
+    );
+    return () => clearTimeout(timer);
+  }, [step, playing, run]);
   return (
-    <section ref={sectionRef} className="site-build-showcase content-section" aria-label={c.aria}>
-      <div className="site-build-copy">
-        <p className="section-label">{c.eyebrow}</p>
-        <h2>{c.title1}<br /><span>{c.title2}</span></h2>
-        <p>{c.body}</p>
-        <div className="site-build-stages" aria-hidden="true">
-          <span>{c.planning}</span>
-          <span>{c.design}</span>
-          <span>{c.development}</span>
-          <span>{c.launch}</span>
+    <section className="wrap section build-show" ref={area}>
+      <div className="build-copy">
+        <Eyebrow>{t("Interactive preview", "Vista interactiva")}</Eyebrow>
+        <h2>
+          {t("Watch an idea", "Una idea que")} <span>{t("take shape.", "toma forma.")}</span>
+        </h2>
+        <div className="stages">
+          {steps.map(([label], i) => (
+            <button
+              key={i}
+              aria-pressed={step === i}
+              onClick={() => {
+                setPlaying(false);
+                setStep(i);
+              }}
+            >
+              <small>0{i + 1}</small>
+              {label}
+            </button>
+          ))}
         </div>
+        <p>{steps[step][1]}</p>
+        <Link to={process ? "/work" : "/process"} className="textlink">
+          {process
+            ? t("View the portfolio", "Ver el portafolio")
+            : t("See the process", "Ver el proceso")}{" "}
+          <Arrow />
+        </Link>
       </div>
-      <div className="site-build-visual" aria-hidden="true">
-        <div className="site-build-glow" />
-        <div className="site-build-browser">
-          <div className="site-build-browser-bar">
-            <div className="site-build-dots"><i /><i /><i /></div>
-            <span>yourbrand.com</span>
-            <span className="site-build-live">● {c.preview}</span>
+      <div className="assembly" data-step={step} data-project={sample}>
+        <div className="assembly-screen">
+          <div className="wire" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+            <i />
+            <i />
           </div>
-          <div className="site-build-website">
-            <div className="site-build-nav"><strong>{c.demo}</strong><span /><span /><span className="site-build-nav-action" /></div>
-            <div className="site-build-hero">
-              <div className="site-build-hero-text">
-                <span className="site-build-eyebrow" />
-                <strong>{c.hero}</strong>
-                <p>{c.sub}</p>
-                <span className="site-build-button">{c.cta} ↗</span>
-              </div>
-              <div className="site-build-hero-art">
-                <span className="site-build-art-orbit" />
-                <span className="site-build-art-core" />
-                <span className="site-build-art-planet" />
-              </div>
-            </div>
-            <div className="site-build-cards"><span /><span /><span /></div>
-          </div>
+          <img
+            src={"/studio/" + sample + ".webp"}
+            loading="lazy"
+            alt={project + t(" on desktop", " en computadora")}
+          />
         </div>
-        <div className="site-build-mobile"><div className="site-build-mobile-top" /><div className="site-build-mobile-image" /><span /><span /><span className="site-build-mobile-cta" /></div>
-        <div className="site-build-complete"><span>✓</span> {c.ready}</div>
+        <div className="assembly-phone">
+          <img
+            src={"/studio/" + sample + "-phone.webp"}
+            loading="lazy"
+            alt={project + t(" on mobile", " en móvil")}
+          />
+        </div>
+        <button
+          type="button"
+          onClick={() => {
+            setRun((r) => r + 1);
+            setStep(0);
+            setPlaying(true);
+          }}
+        >
+          ↻ &nbsp;{t("Replay", "Repetir")}
+        </button>
+        <button
+          type="button"
+          className="sample-switch"
+          onClick={() => {
+            setSample(sample === "zara" ? "supply" : "zara");
+            setStep(0);
+            setRun((r) => r + 1);
+            setPlaying(true);
+          }}
+        >
+          {t("Switch project", "Otro proyecto")} &nbsp; ⇄
+        </button>
       </div>
     </section>
   );

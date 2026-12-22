@@ -1,21 +1,21 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router";
-
-function PageTop() {
+import { getService } from "../serviceCatalog";
+export default function PageTop() {
   const { pathname, hash, search } = useLocation();
-  // Maintain direct links from the original sample gallery and service list.
-  const sampleOnly = !hash && pathname.endsWith("/services") && new URLSearchParams(search).has("sample") && !new URLSearchParams(search).has("service");
-  const sectionId = sampleOnly ? "examples"
-    : hash === "#custom" || hash === "#hosting" || (hash.startsWith("#offer-") && hash !== "#offer-details") ? "catalog"
-    : hash.slice(1);
-
+  const service = getService(new URLSearchParams(search).get("service"));
+  const anchor =
+    hash === "#offer-details" && service
+      ? "offer-" + service.id
+      : hash === "#custom"
+        ? "web"
+        : hash === "#examples"
+          ? "catalog"
+          : hash.slice(1);
   useEffect(() => {
-    const section = sectionId && document.getElementById(sectionId);
-    if (section) section.scrollIntoView({ block: "start", behavior: "instant" });
+    const target = anchor && document.getElementById(anchor);
+    if (target) target.scrollIntoView({ block: "start", behavior: "instant" });
     else window.scrollTo({ top: 0, behavior: "instant" });
-  }, [pathname, sectionId]);
-
+  }, [pathname, anchor]);
   return null;
 }
-
-export default PageTop;

@@ -1,105 +1,99 @@
-import OrbitArtwork from "../components/OrbitArtwork";
+import { useParams } from "react-router";
 import { LocalizedLink as Link } from "../components/LocalizedLink";
-import Reveal from "../components/Reveal";
 import { useLanguage } from "../LanguageContext";
-import SEO from "../components/SEO";
+import { projects } from "../projects";
+import { Screens, ProjectBrowser, ProjectType } from "../components/Portfolio";
+import { Intro, EstimateLink } from "../components/Studio";
+import Arrow from "../components/ArrowUpRight";
 
-function Work() {
+export default function Work() {
   const { t, language } = useLanguage();
-  const work = t.work;
-
   return (
-    <main>
-      <SEO path="/work" />
-      <section className="page-hero page-hero--illustrated">
-        <p className="section-label">
-          {work.label}
-        </p>
-
-        <h1>
-          {work.title1}
-          <br />
-          <span>
-            {work.title2}
-          </span>
-        </h1>
-
+    <>
+      <Intro
+        label={t("Portfolio / 05 projects", "Portafolio / 05 proyectos")}
+        heading={t("Selected", "Proyectos")}
+        accent={t("work.", "destacados.")}
+      >
         <p>
-          {work.description}
+          {t(
+            "Explore a consulting practice, a bilingual clinic, an online store and two projects close to home.",
+            "Explora una consultoría, una clínica bilingüe, una tienda en línea y dos proyectos propios.",
+          )}
         </p>
-        <OrbitArtwork variant="work" />
-      </section>
-
-      <section className="content-section">
-        <div className="portfolio-grid">
-          {work.projects.map((project) => (
-            <Reveal
-              className="portfolio-project-reveal"
-              key={project.number}
-            >
-              <a
-                className="portfolio-project"
-                href={project.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${language === "es" ? "Visitar" : "Visit"} ${project.name}`}
-              >
-                <div className="portfolio-image">
-
-                  <img
-                    src={project.image}
-                    alt={`${project.name} — ${project.type}`}
-                    loading="lazy"
-                    decoding="async"
-                    className="portfolio-background"
-                  />
-
-                  <div className="portfolio-image-overlay" />
-
-                  <span className="portfolio-number">
-                    {project.number}
-                  </span>
-
-                  <div className="portfolio-mark">
-                    ↗︎
-                  </div>
-                </div>
-
-                <div className="portfolio-info">
-                  <div>
-                    <p>{project.type}</p>
-
-                    <h2>
-                      {project.name}
-                    </h2>
-                  </div>
-                </div>
-              </a>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      <section className="small-cta">
-        <Reveal>
-          <h2>
-            {work.next}
-          </h2>
-
-          <p>
-            {work.nextDescription}
-          </p>
-
-          <Link
-            to="/contact"
-            className="primary-button"
-          >
-            {work.start}
+      </Intro>
+      <div className="wrap projects">
+        {projects.map((p, i) => (
+          <Link to={"/work/" + p.slug} key={p.slug} className="project">
+            <Screens project={p} priority={i === 0} />
+            <div className="rowhead">
+              <div>
+                <ProjectType project={p} />
+                <h2>{p.title}</h2>
+                <p>{p[language][1]}</p>
+              </div>
+              <span className="ring">
+                <Arrow />
+              </span>
+            </div>
           </Link>
-        </Reveal>
-      </section>
-    </main>
+        ))}
+      </div>
+    </>
   );
 }
-
-export default Work;
+export function CaseStudy() {
+  const { slug } = useParams();
+  const index = projects.findIndex((x) => x.slug === slug);
+  const project = projects[index];
+  const { language, t } = useLanguage();
+  if (!project) return <Work />;
+  const [, scope, title, challenge, response] = project[language];
+  const next = projects[(index + 1) % projects.length];
+  return (
+    <article className="case wrap">
+      <Link to="/work" className="textlink back">
+        ← {t("All projects", "Todos los proyectos")}
+      </Link>
+      <div className="case-head">
+        <div>
+          <ProjectType project={project} />
+          <h1>{project.title}</h1>
+          <p>{scope}</p>
+        </div>
+        {project.url === "/" ? (
+          <Link className="btn outline" to="/">
+            {t("Visit site", "Visitar sitio")} <Arrow />
+          </Link>
+        ) : project.url ? (
+          <a className="btn outline" href={project.url} target="_blank" rel="noreferrer">
+            {project.preview
+              ? t("Open preview", "Abrir vista previa")
+              : t("Visit site", "Visitar sitio")}{" "}
+            <Arrow />
+          </a>
+        ) : null}
+      </div>
+      <ProjectBrowser key={slug} project={project} />
+      <div className="case-notes section">
+        <div>
+          <h2>{title}</h2>
+          <p className="tech">{project.tech}</p>
+        </div>
+        <div>
+          <h3>{t("The challenge", "El reto")}</h3>
+          <p>{challenge}</p>
+          <h3>{t("The design", "El diseño")}</h3>
+          <p>{response}</p>
+          <EstimateLink className="textlink" />
+        </div>
+      </div>
+      <Link className="next-project" to={"/work/" + next.slug}>
+        <span>{t("Next project", "Siguiente proyecto")}</span>
+        <strong>
+          {next.title} <Arrow />
+        </strong>
+      </Link>
+    </article>
+  );
+}
