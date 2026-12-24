@@ -4,8 +4,7 @@ export const projects = [
     slug: "zara-ikrom",
     image: "zara",
     title: "Zara Ikrom",
-    preview: true,
-    url: "https://zara-ikrom-studio.vercel.app/",
+    url: "https://zaraikrom.com/",
     tech: "HTML · CSS · JavaScript",
     en: [
       "Practice consulting",
